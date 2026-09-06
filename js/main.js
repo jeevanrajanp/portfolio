@@ -26,22 +26,7 @@
     });
 
     /* ----------------------------------------------------------------------
-       2. HEADROOM NAVIGATION PINNING
-       ---------------------------------------------------------------------- */
-    if ($(".navbar").length) {
-      $(".navbar").headroom({
-        offset: 50,
-        tolerance: 5,
-        classes: {
-          initial: "animated",
-          pinned: "headroom--pinned",
-          unpinned: "headroom--unpinned"
-        }
-      });
-    }
-
-    /* ----------------------------------------------------------------------
-       3. SCROLL PROGRESS BAR & BACK-TO-TOP BUTTON
+       2. SCROLL PROGRESS BAR & BACK-TO-TOP BUTTON
        ---------------------------------------------------------------------- */
     $(window).on("scroll", function () {
       const scrollTop = $(window).scrollTop();
@@ -167,8 +152,9 @@
       const targetHash = this.hash;
       if (targetHash && $(targetHash).length) {
         event.preventDefault();
+        const offset = targetHash === "#hero" ? 0 : $(targetHash).offset().top - 70;
         $("html, body").stop().animate({
-          scrollTop: $(targetHash).offset().top - 70
+          scrollTop: Math.max(0, offset)
         }, 800);
 
         // Collapse mobile navbar if open
@@ -177,6 +163,130 @@
         }
       }
     });
+
+    /* ----------------------------------------------------------------------
+       7. SCROLL-CONTROLLED HERO VIDEO ANIMATION & NAVBAR VISIBILITY
+       ---------------------------------------------------------------------- */
+    (function initHeroScrollVideo() {
+      const video = document.getElementById("hero-scroll-video");
+      const heroSection = document.getElementById("hero");
+      const indicator = document.getElementById("hero-scroll-indicator");
+      const navbar = document.querySelector(".navbar");
+
+      if (!video || !heroSection) return;
+
+      function updateNavbarVisibility(p) {
+        if (!navbar) return;
+        // Reveal navbar smoothly when user reaches end of video / Section 2 approaches (>= 92%)
+        // Hide navbar smoothly when scrolling back up into video hero (< 85%)
+        // Hysteresis prevents rapid flicker around threshold
+        if (p >= 0.92) {
+          navbar.classList.add("navbar-revealed");
+        } else if (p < 0.85) {
+          navbar.classList.remove("navbar-revealed");
+        }
+      }
+
+      // Respect prefers-reduced-motion
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (prefersReducedMotion) {
+        if (navbar) navbar.classList.add("navbar-revealed");
+        video.addEventListener("loadedmetadata", function () {
+          video.currentTime = 4.0;
+        });
+        return;
+      }
+
+      // Ensure video is initially paused and muted
+      video.pause();
+      video.muted = true;
+
+      let targetProgress = 0;
+      let currentProgress = 0;
+      let isTicking = false;
+      let videoDuration = 8.0;
+
+      function updateDuration() {
+        if (video.duration && !isNaN(video.duration) && video.duration > 0) {
+          videoDuration = video.duration;
+        }
+        updateScrollProgress();
+      }
+
+      if (video.readyState >= 1) {
+        updateDuration();
+      } else {
+        video.addEventListener("loadedmetadata", updateDuration);
+      }
+
+      function calculateProgress() {
+        const rect = heroSection.getBoundingClientRect();
+        const maxScroll = heroSection.offsetHeight - window.innerHeight;
+
+        if (maxScroll > 15) {
+          const scrolled = -rect.top;
+          const p = scrolled / maxScroll;
+          return Math.max(0, Math.min(1, p));
+        } else {
+          const heroHeight = heroSection.offsetHeight;
+          const scrolled = -rect.top;
+          if (heroHeight <= 0) return 0;
+          const p = scrolled / heroHeight;
+          return Math.max(0, Math.min(1, p));
+        }
+      }
+
+      function renderFrame() {
+        // Smooth linear interpolation (lerp)
+        const diff = targetProgress - currentProgress;
+
+        if (Math.abs(diff) > 0.002) {
+          currentProgress += diff * 0.22;
+        } else {
+          currentProgress = targetProgress;
+        }
+
+        // Synchronize video time
+        if (video.readyState >= 1) {
+          const maxTime = Math.max(0.1, videoDuration - 0.04);
+          const targetTime = currentProgress * maxTime;
+
+          if (Math.abs(video.currentTime - targetTime) > 0.02 && !video.seeking) {
+            video.currentTime = targetTime;
+          }
+        }
+
+        // Smoothly fade out scroll indicator as user scrolls down
+        if (indicator) {
+          const indOpacity = Math.max(0, 1 - currentProgress * 3.5);
+          indicator.style.opacity = indOpacity;
+          indicator.style.pointerEvents = indOpacity < 0.1 ? "none" : "auto";
+        }
+
+        // Keep loop running if still interpolating
+        if (Math.abs(targetProgress - currentProgress) > 0.002) {
+          requestAnimationFrame(renderFrame);
+        } else {
+          isTicking = false;
+        }
+      }
+
+      function updateScrollProgress() {
+        targetProgress = calculateProgress();
+        updateNavbarVisibility(targetProgress);
+        if (!isTicking) {
+          isTicking = true;
+          requestAnimationFrame(renderFrame);
+        }
+      }
+
+      window.addEventListener("scroll", updateScrollProgress, { passive: true });
+      window.addEventListener("resize", updateScrollProgress, { passive: true });
+
+      // Initial call to sync on load
+      updateNavbarVisibility(calculateProgress());
+      setTimeout(updateScrollProgress, 100);
+    })();
 
   });
 

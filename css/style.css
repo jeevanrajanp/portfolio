@@ -70,7 +70,7 @@ body {
   font-family: var(--font-primary);
   background-color: var(--bg-main);
   color: var(--text-main);
-  padding-top: 75px;
+  padding-top: 0;
   line-height: 1.6;
   transition: background-color 0.3s ease, color 0.3s ease;
   overflow-x: hidden;
@@ -172,7 +172,20 @@ p {
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border-color);
   padding: 14px 0;
-  transition: all 0.3s ease;
+  
+  /* Initially hidden on full-screen hero video */
+  opacity: 0;
+  transform: translateY(-100%);
+  pointer-events: none;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+}
+
+/* Smoothly revealed when user scrolls past video hero or tabs into navigation */
+.navbar.navbar-revealed,
+.navbar:focus-within {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
 }
 
 .navbar-brand {
@@ -299,10 +312,112 @@ body.dark-mode .color-mode-icon:after {
 }
 
 /* --------------------------------------------------------------------------
-   6. HERO / ABOUT SECTION
+   6. SECTION 1 — FULL-SCREEN HERO VIDEO (VIDEO ONLY)
+   -------------------------------------------------------------------------- */
+.hero-video-section {
+  position: relative;
+  /* 200vh provides an intentional, comfortable scroll runway */
+  height: 200vh;
+  margin-top: 0;
+  background-color: var(--bg-main);
+}
+
+.hero-video-sticky {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  min-height: 100vh;
+  overflow: hidden;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Subtle bottom transition edge so video naturally meets Section 2 */
+.hero-video-sticky::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 70px;
+  background: linear-gradient(to bottom, transparent, var(--bg-main));
+  pointer-events: none;
+  z-index: 2;
+}
+
+#hero-scroll-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+}
+
+body.dark-mode #hero-scroll-video {
+  filter: brightness(0.94) contrast(1.03);
+}
+
+/* Subtle Scroll Down Indicator */
+.hero-scroll-indicator {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  background: rgba(15, 23, 42, 0.7);
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  transition: opacity 0.3s ease, transform 0.3s ease, background-color 0.3s ease;
+  animation: heroBounce 2.4s infinite ease-in-out;
+  text-decoration: none !important;
+}
+
+.hero-scroll-indicator:hover {
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+  transform: translateX(-50%) translateY(-2px);
+}
+
+.hero-scroll-indicator .scroll-arrow {
+  font-size: 1rem;
+  transition: transform 0.3s ease;
+}
+
+@keyframes heroBounce {
+  0%, 100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(6px);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6B. SECTION 2 — PROFESSIONAL INTRODUCTION & HIGHLIGHTS
    -------------------------------------------------------------------------- */
 .about-section {
-  padding: 5rem 0 4rem;
+  position: relative;
+  background-color: var(--bg-main);
+  border-top: 1px solid var(--border-color);
+  z-index: 20;
+}
+
+.about-text {
   position: relative;
 }
 
@@ -329,8 +444,8 @@ body.dark-mode .color-mode-icon:after {
 .hero-title {
   font-size: 2.8rem;
   font-weight: 800;
-  margin-bottom: 1rem;
-  line-height: 1.2;
+  margin-bottom: 1.2rem;
+  line-height: 1.25;
 }
 
 .hero-title .highlight {
@@ -349,45 +464,14 @@ body.dark-mode .color-mode-icon:after {
 .hero-description {
   font-size: 1.1rem;
   color: var(--text-muted);
-  margin-bottom: 1.5rem;
-}
-
-.hero-image-wrapper {
-  position: relative;
-  text-align: center;
-}
-
-.hero-image-wrapper img {
-  max-width: 85%;
-  border-radius: 20px;
-  box-shadow: var(--shadow-lg);
-  border: 4px solid var(--bg-card);
-  transition: transform 0.4s ease, box-shadow 0.4s ease;
-}
-
-.hero-image-wrapper:hover img {
-  transform: translateY(-6px);
-  box-shadow: var(--shadow-blue);
-}
-
-/* Floating Backdrop Shape */
-.hero-backdrop-glow {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 90%;
-  height: 90%;
-  background: radial-gradient(circle, rgba(37, 99, 235, 0.15) 0%, rgba(37, 99, 235, 0) 70%);
-  z-index: -1;
-  border-radius: 50%;
-  filter: blur(40px);
+  margin-bottom: 1.2rem;
+  line-height: 1.7;
 }
 
 /* Quick Hero Highlights Grid */
 .hero-highlights-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: 16px;
   margin-top: 2rem;
 }
@@ -396,11 +480,11 @@ body.dark-mode .color-mode-icon:after {
   background: var(--bg-card);
   border: 1px solid var(--border-color);
   border-radius: 12px;
-  padding: 16px 20px;
+  padding: 16px 18px;
   box-shadow: var(--shadow-sm);
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   transition: all 0.3s ease;
 }
 
@@ -411,28 +495,31 @@ body.dark-mode .color-mode-icon:after {
 }
 
 .hero-highlight-icon {
-  width: 44px;
-  height: 44px;
+  width: 42px;
+  height: 42px;
   background: var(--primary-light);
   color: var(--primary-color);
   border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.4rem;
+  font-size: 1.3rem;
   flex-shrink: 0;
 }
 
 .hero-highlight-card h4 {
   font-size: 0.95rem;
+  font-weight: 700;
   margin-bottom: 2px;
-
+  color: var(--text-main);
+  white-space: nowrap;
 }
 
 .hero-highlight-card p {
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   color: var(--text-light);
   margin-bottom: 0;
+  line-height: 1.25;
 }
 
 /* --------------------------------------------------------------------------
@@ -864,26 +951,35 @@ footer {
 
 /* Responsive tweaks */
 @media (max-width: 991px) {
+  .hero-video-section {
+    height: 180vh;
+    margin-top: 0;
+  }
+  .hero-video-sticky {
+    height: 100vh;
+  }
   .hero-title {
     font-size: 2.2rem;
   }
-  .about-section {
-    padding: 3rem 0;
-  }
-  .hero-image-wrapper {
-    margin-top: 2.5rem;
+  .hero-highlights-grid {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
   }
 }
 
 @media (max-width: 576px) {
-  body {
-    padding-top: 65px;
+  .hero-video-section {
+    height: 160vh;
+    margin-top: 0;
   }
   .hero-title {
     font-size: 1.8rem;
   }
   .hero-badge {
     font-size: 0.75rem;
+  }
+  .hero-highlights-grid {
+    grid-template-columns: 1fr;
   }
   .section-header .section-title {
     font-size: 1.7rem;
@@ -898,5 +994,29 @@ footer {
     width: 34px;
     height: 34px;
     font-size: 0.75rem;
+  }
+}
+
+/* Accessibility: Respect Reduced Motion Preferences */
+@media (prefers-reduced-motion: reduce) {
+  .navbar {
+    transition: opacity 0.1s ease !important;
+    transform: none !important;
+  }
+  .navbar:not(.navbar-revealed):not(:focus-within) {
+    display: none !important;
+  }
+  .navbar.navbar-revealed {
+    display: block !important;
+  }
+  .hero-video-section {
+    height: 100vh !important;
+    margin-top: 0 !important;
+  }
+  .hero-video-sticky {
+    position: relative !important;
+  }
+  .hero-scroll-indicator {
+    display: none !important;
   }
 }

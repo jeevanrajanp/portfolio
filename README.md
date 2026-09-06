@@ -7,7 +7,7 @@
 ![Bootstrap](https://img.shields.io/badge/Bootstrap-563D7C?style=flat&logo=bootstrap&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)
 
-Welcome to the official personal portfolio repository of **Jeevan Raja**, a Product Lifecycle Management (PLM) Engineer and Engineering Change Management (ECM) Specialist with 2.5+ years of experience across automotive, electronics, and engineering sectors.
+Welcome to the official personal portfolio repository of **Jeevan Raja**, a Product Lifecycle Management (PLM) Engineer and Engineering Change Management (ECM) Specialist with 3.5+ years of experience across automotive, electronics, and engineering sectors.
 
 ---
 
