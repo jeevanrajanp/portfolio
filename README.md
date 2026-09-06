@@ -13,14 +13,17 @@ Welcome to the official personal portfolio repository of **Jeevan Raja**, a Prod
 
 ## 🌟 Features
 
-- **Responsive & Modern Design**: Optimized for desktop, tablet, and mobile devices using Bootstrap 4 grid system.
-- **Dark Mode Support**: Interactive theme switcher allowing users to toggle between light and dark modes effortlessly.
-- **Header Auto-Hide (Headroom.js)**: Navbar dynamically hides when scrolling down and reveals when scrolling up for maximum viewport space.
-- **Smooth Navigation**: One-page navigation with animated smooth scrolling between sections.
-- **Animated Role Indicator**: Dynamic hero headline showcasing key skill sets.
-- **Interactive Experience & Education Timeline**: Visual breakdown of career roles at Expleo Group (Renault Nissan) and Flex GBS India.
-- **Resume Download**: One-click download link for official PDF resume.
-- **Embedded Location Map & Contact Form**: Direct communication panel and interactive Google Map location.
+- **Fullscreen Scroll-Controlled Hero**: Cinematic scroll-driven video presentation with seamless forward and reverse scrubbing.
+- **Scroll-Aware Navigation**: Navbar automatically hidden during fullscreen video presentation and revealed upon transition to portfolio content.
+- **Enterprise PLM Editorial Profile**: Professional positioning focusing on PLM, PDM, EBOM, and Engineering Change Management.
+- **Engineering Career Progression Timeline**: Chronological record detailing roles at Expleo Group (Client: Renault Nissan) and Flex GBS India.
+- **Engineering Capability Matrix**: 7 category capability matrix replacing percentage bars with verified competencies.
+- **Engineering Change Lifecycle Flowchart**: Visual 6-step workflow representation from change request analysis to controlled engineering release.
+- **Process Improvements & Automation**: Highlighting standardization, continuous improvement (Kaizen), and VBA automation.
+- **Verified Achievements & Impact**: Metric cards displaying verified performance indicators, process transitions, and recognitions.
+- **Enterprise Tools Grid**: Structured grouping of PLM platforms (ENOVIA, Agile PLM), ERP systems, engineering data structures, and automation tools.
+- **Dark & Light Mode Support**: Dual-theme support with memory persistence and accessible contrast.
+- **Direct Communication & Resume Access**: Verified contact channels and downloadable PDF resume.
 
 ---
 
