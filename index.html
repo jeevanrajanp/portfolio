@@ -28,12 +28,26 @@
     <!-- FAVICON -->
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚙️</text></svg>">
 
+    <!-- GOOGLE FONTS: Space Grotesk (Display), Plus Jakarta Sans (Body), JetBrains Mono (PLM Specs) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
     <!-- CSS STYLESHEETS -->
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/unicons.css">
-    <link rel="stylesheet" href="css/owl.carousel.min.css">
-    <link rel="stylesheet" href="css/owl.theme.default.min.css">
     <link rel="stylesheet" href="css/style.css">
+
+    <!-- NO-FLASH THEME INITIALIZER -->
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem("theme") === "light") {
+            document.documentElement.classList.add("light-theme-init");
+          }
+        } catch (e) {}
+      })();
+    </script>
 
     <!-- STRUCTURED DATA (JSON-LD) -->
     <script type="application/ld+json">
@@ -71,6 +85,11 @@
     </script>
   </head>
   <body class="dark-mode">
+    <script>
+      if (document.documentElement.classList.contains("light-theme-init")) {
+        document.body.classList.remove("dark-mode");
+      }
+    </script>
 
     <!-- SCROLL PROGRESS INDICATOR -->
     <div class="scroll-progress-container" aria-hidden="true">
@@ -133,9 +152,9 @@
               <div class="color-mode mr-3" role="button" aria-label="Toggle light or dark mode">
                 <i class="color-mode-icon"></i> Theme
               </div>
-              <a href="resume/Jeevan_Raja_Resume.pdf" class="custom-btn custom-btn-primary btn-sm nav-resume-btn" download="Jeevan_Raja_Resume.pdf">
+              <button type="button" class="custom-btn custom-btn-primary btn-sm nav-resume-btn" data-toggle="modal" data-target="#resumePreviewModal" aria-label="Preview and download resume">
                 <i class="uil uil-file-alt"></i> Resume
-              </a>
+              </button>
             </div>
           </div>
         </div>
@@ -208,9 +227,12 @@
                   <a href="#contact" class="custom-btn custom-btn-primary mr-3 mb-2">
                     <i class="uil uil-envelope"></i> Get In Touch
                   </a>
-                  <a href="resume/Jeevan_Raja_Resume.pdf" class="custom-btn mb-2" download="Jeevan_Raja_Resume.pdf">
+                  <a href="resume/Jeevan_Raja_Resume.pdf" class="custom-btn mb-2 mr-2" download="Jeevan_Raja_Resume.pdf">
                     <i class="uil uil-download-alt"></i> Download Resume
                   </a>
+                  <button type="button" class="custom-btn mb-2" data-toggle="modal" data-target="#resumePreviewModal">
+                    <i class="uil uil-eye"></i> Preview
+                  </button>
                 </div>
               </div>
             </div>
@@ -555,80 +577,159 @@
             <p>From change request analysis to controlled engineering release.</p>
           </div>
 
-          <!-- Flowchart Nodes -->
+          <!-- Flowchart Nodes (Interactive) -->
           <div class="lifecycle-flow-wrapper reveal">
-            <div class="lifecycle-grid">
-              <div class="lifecycle-node">
+            <div class="lifecycle-hint mb-3 text-center">
+              <span><i class="uil uil-sliders-v-alt"></i> Click any stage or change protocol below to inspect PLM gate criteria</span>
+            </div>
+            <div class="lifecycle-grid" role="tablist" aria-label="Engineering Change Lifecycle Stages">
+              <button type="button" class="lifecycle-node active" data-stage="01" role="tab" aria-selected="true">
                 <div class="node-step">01</div>
                 <div class="node-icon"><i class="uil uil-file-edit-alt"></i></div>
                 <h4>Change Request</h4>
                 <p>Initiation & documentation of proposed product modification</p>
-              </div>
+              </button>
 
               <div class="lifecycle-arrow" aria-hidden="true"><i class="uil uil-arrow-right"></i></div>
 
-              <div class="lifecycle-node">
+              <button type="button" class="lifecycle-node" data-stage="02" role="tab" aria-selected="false">
                 <div class="node-step">02</div>
                 <div class="node-icon"><i class="uil uil-search-alt"></i></div>
                 <h4>Impact Analysis</h4>
                 <p>Cross-functional assessment of BOM, tooling & inventory scope</p>
-              </div>
+              </button>
 
               <div class="lifecycle-arrow" aria-hidden="true"><i class="uil uil-arrow-right"></i></div>
 
-              <div class="lifecycle-node">
+              <button type="button" class="lifecycle-node" data-stage="03" role="tab" aria-selected="false">
                 <div class="node-step">03</div>
                 <div class="node-icon"><i class="uil uil-edit"></i></div>
                 <h4>Data / BOM Update</h4>
                 <p>EBOM reconfiguration, part attributes & drawing redlines</p>
-              </div>
+              </button>
 
               <div class="lifecycle-arrow" aria-hidden="true"><i class="uil uil-arrow-right"></i></div>
 
-              <div class="lifecycle-node">
+              <button type="button" class="lifecycle-node" data-stage="04" role="tab" aria-selected="false">
                 <div class="node-step">04</div>
                 <div class="node-icon"><i class="uil uil-check-circle"></i></div>
                 <h4>Validation</h4>
                 <p>Multi-level BOM integrity check & drawing verification</p>
-              </div>
+              </button>
 
               <div class="lifecycle-arrow" aria-hidden="true"><i class="uil uil-arrow-right"></i></div>
 
-              <div class="lifecycle-node">
+              <button type="button" class="lifecycle-node" data-stage="05" role="tab" aria-selected="false">
                 <div class="node-step">05</div>
                 <div class="node-icon"><i class="uil uil-upload-alt"></i></div>
                 <h4>Engineering Release</h4>
                 <p>Formal change sign-off, disposition & system publication</p>
-              </div>
+              </button>
 
               <div class="lifecycle-arrow" aria-hidden="true"><i class="uil uil-arrow-right"></i></div>
 
-              <div class="lifecycle-node">
+              <button type="button" class="lifecycle-node" data-stage="06" role="tab" aria-selected="false">
                 <div class="node-step">06</div>
                 <div class="node-icon"><i class="uil uil-shield-check"></i></div>
                 <h4>Configuration Control</h4>
                 <p>Revision baseline, effectivity tracking & lifecycle states</p>
-              </div>
+              </button>
             </div>
           </div>
 
-          <!-- Change Types Row -->
+          <!-- Change Types Row (Interactive) -->
           <div class="change-types-strip mt-4 reveal">
             <div class="change-types-title">Supported Change Protocols:</div>
-            <div class="change-types-badges">
-              <span class="change-badge">ECO</span>
-              <span class="change-sep">·</span>
-              <span class="change-badge">ECR</span>
-              <span class="change-sep">·</span>
-              <span class="change-badge">MCO</span>
-              <span class="change-sep">·</span>
-              <span class="change-badge">DCO</span>
-              <span class="change-sep">·</span>
-              <span class="change-badge">DECO</span>
-              <span class="change-sep">·</span>
-              <span class="change-badge">DEV</span>
-              <span class="change-sep">·</span>
-              <span class="change-badge">EWI</span>
+            <div class="change-types-badges" role="group" aria-label="Change Protocols">
+              <button type="button" class="change-badge" data-protocol="ECO">ECO</button>
+              <button type="button" class="change-badge" data-protocol="ECR">ECR</button>
+              <button type="button" class="change-badge" data-protocol="MCO">MCO</button>
+              <button type="button" class="change-badge" data-protocol="DCO">DCO</button>
+              <button type="button" class="change-badge" data-protocol="DECO">DECO</button>
+              <button type="button" class="change-badge" data-protocol="DEV">DEV</button>
+              <button type="button" class="change-badge" data-protocol="EWI">EWI</button>
+            </div>
+          </div>
+
+          <!-- Interactive PLM Gate Inspector & Live EBOM Diff Sandbox -->
+          <div class="plm-sandbox-grid mt-4 reveal">
+            <!-- Left: Live Gate / Protocol Inspector -->
+            <div class="plm-inspector-panel" id="plm-inspector-panel" aria-live="polite">
+              <div class="inspector-topbar">
+                <span class="inspector-tag" id="inspector-tag">GATE 01 · WORKFLOW STAGE</span>
+                <span class="inspector-system" id="inspector-system">ENOVIA · Oracle Agile PLM</span>
+              </div>
+              <h3 class="inspector-title" id="inspector-title">01. Change Request Initiation</h3>
+              <p class="inspector-desc" id="inspector-desc">
+                Captures the engineering problem statement, affected assemblies, reason code, and urgency classification before formal review.
+              </p>
+              <div class="inspector-specs">
+                <div class="spec-box">
+                  <span class="spec-label">Gate Input</span>
+                  <span class="spec-val" id="inspector-input">Redlined 2D Drawing / ECR Ticket</span>
+                </div>
+                <div class="spec-box">
+                  <span class="spec-label">Sign-off Criteria</span>
+                  <span class="spec-val" id="inspector-criteria">Complete Part Master &amp; Effectivity Scope</span>
+                </div>
+                <div class="spec-box">
+                  <span class="spec-label">Output Deliverable</span>
+                  <span class="spec-val" id="inspector-output">Validated Change Package Ready for CCB</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Simulated EBOM Revision Diff (Rev A -> Rev B) -->
+            <div class="ebom-simulator-panel" id="ebom-simulator">
+              <div class="ebom-topbar">
+                <div>
+                  <span class="ebom-code">ECO-2025-041 · EBOM DIFF</span>
+                  <h4 class="ebom-heading">Multi-Level Structure Preview</h4>
+                </div>
+                <button type="button" class="ebom-toggle-btn" id="ebom-toggle-btn" aria-pressed="false">
+                  <i class="uil uil-sync"></i> <span>Simulate Rev B Release</span>
+                </button>
+              </div>
+
+              <div class="table-responsive">
+                <table class="ebom-table" aria-label="Simulated EBOM Revision Comparison">
+                  <thead>
+                    <tr>
+                      <th>Part No.</th>
+                      <th>Description</th>
+                      <th>Qty</th>
+                      <th>Rev</th>
+                      <th>State</th>
+                    </tr>
+                  </thead>
+                  <tbody id="ebom-tbody">
+                    <tr>
+                      <td class="mono">ASM-4100</td>
+                      <td>Powertrain Harness Assy</td>
+                      <td class="mono">1</td>
+                      <td class="mono" data-rev-a="A" data-rev-b="B">A</td>
+                      <td><span class="state-pill state-released" data-state-a="Released" data-state-b="Released">Released</span></td>
+                    </tr>
+                    <tr class="ebom-row-tracked">
+                      <td class="mono">CMP-4108</td>
+                      <td>Sealed Connector Housing</td>
+                      <td class="mono" data-qty-a="2" data-qty-b="4">2</td>
+                      <td class="mono" data-rev-a="A" data-rev-b="B">A</td>
+                      <td><span class="state-pill state-inwork" data-state-a="In Work" data-state-b="Released">In Work</span></td>
+                    </tr>
+                    <tr class="ebom-row-tracked">
+                      <td class="mono">DWG-4108-2D</td>
+                      <td>2D Validation Drawing</td>
+                      <td class="mono">1</td>
+                      <td class="mono" data-rev-a="01" data-rev-b="02">01</td>
+                      <td><span class="state-pill state-inwork" data-state-a="Review" data-state-b="Released">Review</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="ebom-footer-note" id="ebom-footer-note">
+                Status: <strong>Baseline Rev A</strong> — Pending ECO sign-off &amp; 2D drawing validation.
+              </div>
             </div>
           </div>
 
@@ -723,7 +824,7 @@
             <!-- Card 01 -->
             <div class="col-lg-4 col-md-6 col-12 mb-4 reveal">
               <div class="achievement-metric-card">
-                <div class="metric-value">100+</div>
+                <div class="metric-value" data-count-target="100" data-count-suffix="+">100+</div>
                 <div class="metric-title">Engineering Requests</div>
                 <p>Processed engineering requests with high accuracy while meeting delivery expectations.</p>
               </div>
@@ -732,7 +833,7 @@
             <!-- Card 02 -->
             <div class="col-lg-4 col-md-6 col-12 mb-4 reveal">
               <div class="achievement-metric-card">
-                <div class="metric-value">2</div>
+                <div class="metric-value" data-count-target="2" data-count-suffix="">2</div>
                 <div class="metric-title">Major Process Transitions</div>
                 <p>Supported successful process transitions and ownership transfers for customers across Milpitas and Manaus.</p>
               </div>
@@ -768,7 +869,7 @@
             <!-- Card 06 -->
             <div class="col-lg-4 col-md-6 col-12 mb-4 reveal">
               <div class="achievement-metric-card">
-                <div class="metric-value">100%</div>
+                <div class="metric-value" data-count-target="100" data-count-suffix="%">100%</div>
                 <div class="metric-title">Quality Compliance</div>
                 <p>Maintained 100% quality compliance while consistently meeting SLA/TAT commitments.</p>
               </div>
@@ -946,6 +1047,10 @@
                         <div>
                           <div class="channel-label">Email</div>
                           <a href="mailto:srivicky1028@gmail.com" class="channel-value">srivicky1028@gmail.com</a>
+                          <button type="button" class="copy-btn" data-copy="srivicky1028@gmail.com" aria-label="Copy email address"><i class="uil uil-copy"></i> Copy</button>
+                          <button type="button" class="copy-btn" data-copy="srivicky1028@gmail.com" aria-label="Copy email address">
+                            <i class="uil uil-copy"></i> Copy
+                          </button>
                         </div>
                       </div>
 
@@ -954,6 +1059,10 @@
                         <div>
                           <div class="channel-label">Phone</div>
                           <a href="tel:+917708791549" class="channel-value">+91 7708791549</a>
+                          <button type="button" class="copy-btn" data-copy="+917708791549" aria-label="Copy phone number"><i class="uil uil-copy"></i> Copy</button>
+                          <button type="button" class="copy-btn" data-copy="+917708791549" aria-label="Copy phone number">
+                            <i class="uil uil-copy"></i> Copy
+                          </button>
                         </div>
                       </div>
 
@@ -1000,13 +1109,37 @@
       </div>
     </footer>
 
+    <div id="copy-toast" class="copy-toast" role="status" aria-live="polite"></div>
+
+    <!-- RESUME PREVIEW MODAL -->
+    <div class="modal fade" id="resumePreviewModal" tabindex="-1" role="dialog" aria-labelledby="resumePreviewModalTitle" aria-hidden="true">
+      <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
+        <div class="modal-content resume-modal-content">
+          <div class="modal-header resume-modal-header">
+            <div>
+              <span class="inspector-tag">DOCUMENT PREVIEW · ATS PDF</span>
+              <h5 class="modal-title resume-modal-title" id="resumePreviewModalTitle">Jeevan Raja — PLM Engineer Resume</h5>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <a href="resume/Jeevan_Raja_Resume.pdf" class="custom-btn custom-btn-primary btn-sm mr-2" download="Jeevan_Raja_Resume.pdf">
+                <i class="uil uil-download-alt"></i> Download PDF
+              </a>
+              <button type="button" class="close resume-modal-close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+          </div>
+          <div class="modal-body p-0">
+            <iframe id="resume-preview-frame" data-src="resume/Jeevan_Raja_Resume.pdf#view=FitH" title="Jeevan Raja Resume PDF Preview" class="resume-preview-frame"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- JAVASCRIPT LIBRARIES -->
     <script src="js/jquery.min.js"></script>
     <script src="js/popper.min.js"></script>
     <script src="js/bootstrap.min.js"></script>
-    <script src="js/headroom.min.js"></script>
-    <script src="js/jQuery.headroom.js"></script>
-    <script src="js/owl.carousel.min.js"></script>
     <script src="js/smoothscroll.js"></script>
     <script src="js/main.js"></script>
 

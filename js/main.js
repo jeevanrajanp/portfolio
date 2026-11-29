@@ -229,6 +229,306 @@
       setTimeout(updateScrollProgress, 100);
     })();
 
+    /* ----------------------------------------------------------------------
+       8. INTERACTIVE PLM GATE & PROTOCOL INSPECTOR + EBOM DIFF SIMULATOR
+       ---------------------------------------------------------------------- */
+    (function initPlmSandbox() {
+      const stageData = {
+        "01": {
+          tag: "GATE 01 · WORKFLOW STAGE",
+          system: "ENOVIA · Oracle Agile PLM",
+          title: "01. Change Request Initiation",
+          desc: "Captures the engineering problem statement, affected assemblies, reason code, and urgency classification before formal review.",
+          input: "Redlined 2D Drawing / ECR Ticket",
+          criteria: "Complete Part Master & Effectivity Scope",
+          output: "Validated Change Package Ready for CCB"
+        },
+        "02": {
+          tag: "GATE 02 · WORKFLOW STAGE",
+          system: "ENOVIA · BAAN IV & V",
+          title: "02. Cross-Functional Impact Analysis",
+          desc: "Assesses downstream impact across EBOM parent/child assemblies, tooling, supplier lead times, and existing WIP inventory.",
+          input: "Where-Used Query & Multi-Level BOM",
+          criteria: "Engineering, Manufacturing & Quality Sign-off",
+          output: "Disposition Plan (Scrap / Rework / Use-As-Is)"
+        },
+        "03": {
+          tag: "GATE 03 · WORKFLOW STAGE",
+          system: "ENOVIA · Oracle Agile PLM",
+          title: "03. Data & EBOM Reconfiguration",
+          desc: "Executes part master updates, EBOM quantity/structure edits, attribute alignment, and 2D CAD drawing redline revisions.",
+          input: "Approved Markup & Redline Package",
+          criteria: "Zero Orphan Parts & Attribute Compliance",
+          output: "Updated Draft BOM & Revision Candidate"
+        },
+        "04": {
+          tag: "GATE 04 · WORKFLOW STAGE",
+          system: "ENOVIA · 2D CAD Validation",
+          title: "04. Validation & Drawing Verification",
+          desc: "Performs multi-level BOM integrity audits, 2D drawing title-block/GD&T verification, and part master completeness checks.",
+          input: "Draft EBOM & Revised 2D Drawing",
+          criteria: "100% Quality & Drawing Compliance Check",
+          output: "Verified Release-Ready Engineering Data"
+        },
+        "05": {
+          tag: "GATE 05 · WORKFLOW STAGE",
+          system: "ENOVIA · BAAN ERP",
+          title: "05. Formal Engineering Release",
+          desc: "Secures Change Control Board (CCB) sign-off, promotes lifecycle states to Released, and synchronizes BOM data to ERP.",
+          input: "CCB Approval Signatures & Effective Date",
+          criteria: "All Functional Approvers Cleared SLA/TAT",
+          output: "Published Engineering Release & ERP Sync"
+        },
+        "06": {
+          tag: "GATE 06 · WORKFLOW STAGE",
+          system: "ENOVIA · NPDM · Configuration Control",
+          title: "06. Configuration & Effectivity Control",
+          desc: "Locks revision baselines, tracks serial/date effectivity, and maintains audit-ready lifecycle traceability across plants.",
+          input: "Released Revision & Plant Effectivity",
+          criteria: "Revision Traceability & Baseline Lock",
+          output: "Audit-Ready Production Configuration"
+        }
+      };
+
+      const protocolData = {
+        ECO: {
+          tag: "PROTOCOL · ECO",
+          system: "ENOVIA · Agile PLM · BAAN",
+          title: "ECO — Engineering Change Order",
+          desc: "Authorizes formal permanent modifications to released products, EBOM structures, drawings, and part specifications.",
+          input: "Approved ECR & Redlined BOM/Drawings",
+          criteria: "CCB Sign-off & Disposition Verification",
+          output: "New Part Revision & Released BOM Update"
+        },
+        ECR: {
+          tag: "PROTOCOL · ECR",
+          system: "ENOVIA · Oracle Agile PLM",
+          title: "ECR — Engineering Change Request",
+          desc: "Initiates and evaluates proposed design, quality, or cost-reduction changes before committing engineering resources.",
+          input: "Issue Description & Affected Part IDs",
+          criteria: "Feasibility & Cross-Functional Impact",
+          output: "Approved Request Promoted to ECO"
+        },
+        MCO: {
+          tag: "PROTOCOL · MCO",
+          system: "Oracle Agile PLM · BAAN IV & V",
+          title: "MCO — Manufacturing Change Order",
+          desc: "Controls manufacturing-only updates such as tooling, routings, work instructions, or alternate approved vendors without altering form/fit/function.",
+          input: "Shop-Floor / Process Engineering Request",
+          criteria: "Manufacturing & Quality Sign-off",
+          output: "Updated Routing / Manufacturing Setup"
+        },
+        DCO: {
+          tag: "PROTOCOL · DCO",
+          system: "Agile PLM · Document Control",
+          title: "DCO — Document Change Order",
+          desc: "Governs revisions to controlled engineering specifications, SOPs, test procedures, and technical documentation.",
+          input: "Redlined Specification / SOP Draft",
+          criteria: "Document Owner & QA Compliance Review",
+          output: "Released Document Revision Baseline"
+        },
+        DECO: {
+          tag: "PROTOCOL · DECO",
+          system: "Oracle Agile PLM",
+          title: "DECO — Document & Engineering Change",
+          desc: "Combined change vehicle synchronizing both technical documentation updates and engineering item revisions in one release.",
+          input: "Synchronized Drawing + Spec Redlines",
+          criteria: "Dual Engineering & Doc Control Sign-off",
+          output: "Aligned Item & Document Release"
+        },
+        DEV: {
+          tag: "PROTOCOL · DEV",
+          system: "PLM · Quality & Materials",
+          title: "DEV — Deviation Authorization",
+          desc: "Grants temporary, time- or quantity-bounded approval to use alternate materials or tolerances without permanent BOM revision.",
+          input: "Supplier / Line Shortage Deviation Request",
+          criteria: "Engineering Risk & Quality Containment",
+          output: "Lot-Bounded Deviation Expiry Record"
+        },
+        EWI: {
+          tag: "PROTOCOL · EWI",
+          system: "Manufacturing · Shop Floor",
+          title: "EWI — Engineering Work Instruction",
+          desc: "Provides controlled interim or assembly-level technical guidance to production lines during transitions and NPI builds.",
+          input: "Assembly Sequence & Visual Aid Markup",
+          criteria: "Process Engineering & Line Lead Review",
+          output: "Controlled Line-Side Work Instruction"
+        }
+      };
+
+      const $tag = $("#inspector-tag");
+      const $sys = $("#inspector-system");
+      const $title = $("#inspector-title");
+      const $desc = $("#inspector-desc");
+      const $input = $("#inspector-input");
+      const $criteria = $("#inspector-criteria");
+      const $output = $("#inspector-output");
+
+      function renderInspector(data) {
+        if (!data || !$tag.length) return;
+        $tag.text(data.tag);
+        $sys.text(data.system);
+        $title.text(data.title);
+        $desc.text(data.desc);
+        $input.text(data.input);
+        $criteria.text(data.criteria);
+        $output.text(data.output);
+      }
+
+      $(".lifecycle-node[data-stage]").on("click keydown", function (e) {
+        if (e.type === "keydown" && e.key !== "Enter" && e.key !== " ") return;
+        if (e.type === "keydown") e.preventDefault();
+        const stage = $(this).attr("data-stage");
+        $(".lifecycle-node").removeClass("active").attr("aria-selected", "false");
+        $(".change-badge").removeClass("active");
+        $(this).addClass("active").attr("aria-selected", "true");
+        renderInspector(stageData[stage]);
+      });
+
+      $(".change-badge[data-protocol]").on("click", function () {
+        const protocol = $(this).attr("data-protocol");
+        $(".change-badge").removeClass("active");
+        $(".lifecycle-node").removeClass("active").attr("aria-selected", "false");
+        $(this).addClass("active");
+        renderInspector(protocolData[protocol]);
+      });
+
+      // Simulated EBOM Revision Diff (Rev A -> Rev B)
+      const $ebomBtn = $("#ebom-toggle-btn");
+      const $ebomNote = $("#ebom-footer-note");
+      $ebomBtn.on("click", function () {
+        const isRevB = $(this).attr("aria-pressed") === "true";
+        const nextRevB = !isRevB;
+        $(this).attr("aria-pressed", String(nextRevB));
+        $(this).find("span").text(nextRevB ? "Reset to Rev A" : "Simulate Rev B Release");
+
+        $("#ebom-tbody [data-qty-a]").each(function () {
+          $(this).text(nextRevB ? $(this).attr("data-qty-b") : $(this).attr("data-qty-a"));
+        });
+        $("#ebom-tbody [data-rev-a]").each(function () {
+          $(this).text(nextRevB ? $(this).attr("data-rev-b") : $(this).attr("data-rev-a"));
+        });
+        $("#ebom-tbody [data-state-a]").each(function () {
+          const stateText = nextRevB ? $(this).attr("data-state-b") : $(this).attr("data-state-a");
+          $(this).text(stateText);
+          if (stateText === "Released") {
+            $(this).removeClass("state-inwork").addClass("state-released");
+          } else {
+            $(this).removeClass("state-released").addClass("state-inwork");
+          }
+        });
+
+        $(".ebom-row-tracked").toggleClass("rev-b-active", nextRevB);
+
+        if ($ebomNote.length) {
+          $ebomNote.html(
+            nextRevB
+              ? "Status: <strong>Released Rev B</strong> — ECO-2025-041 approved; CMP-4108 qty updated (2 → 4) &amp; 2D drawing promoted."
+              : "Status: <strong>Baseline Rev A</strong> — Pending ECO sign-off &amp; 2D drawing validation."
+          );
+        }
+      });
+    })();
+
+    /* ----------------------------------------------------------------------
+       9. ANIMATED METRIC COUNTERS
+       ---------------------------------------------------------------------- */
+    (function initMetricCounters() {
+      const counters = document.querySelectorAll("[data-count-target]");
+      if (!counters.length) return;
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      function animateCounter(el) {
+        if (el.dataset.counted === "true") return;
+        el.dataset.counted = "true";
+        const target = parseInt(el.getAttribute("data-count-target"), 10);
+        const suffix = el.getAttribute("data-count-suffix") || "";
+        if (isNaN(target) || reducedMotion) {
+          el.textContent = target + suffix;
+          return;
+        }
+        const duration = 900;
+        const start = performance.now();
+        function step(now) {
+          const progress = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = Math.round(eased * target) + suffix;
+          if (progress < 1) {
+            requestAnimationFrame(step);
+          }
+        }
+        requestAnimationFrame(step);
+      }
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                animateCounter(entry.target);
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.35 }
+        );
+        counters.forEach(function (c) {
+          observer.observe(c);
+        });
+      } else {
+        counters.forEach(animateCounter);
+      }
+    })();
+
+    /* ----------------------------------------------------------------------
+       10. ONE-CLICK COPY TO CLIPBOARD + TOAST
+       ---------------------------------------------------------------------- */
+    (function initCopyButtons() {
+      const toast = document.getElementById("copy-toast");
+      let toastTimer = null;
+
+      function showToast(msg) {
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove("show");
+        }, 2200);
+      }
+
+      $(".copy-btn[data-copy]").on("click", function () {
+        const text = $(this).attr("data-copy");
+        if (!text) return;
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast("Copied: " + text);
+          }).catch(function () {
+            showToast("Copied: " + text);
+          });
+        } else {
+          const temp = document.createElement("textarea");
+          temp.value = text;
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand("copy");
+          document.body.removeChild(temp);
+          showToast("Copied: " + text);
+        }
+      });
+    })();
+
+    /* ----------------------------------------------------------------------
+       11. RESUME PREVIEW MODAL (LAZY LOAD PDF)
+       ---------------------------------------------------------------------- */
+    $("#resumePreviewModal").on("show.bs.modal", function () {
+      const frame = document.getElementById("resume-preview-frame");
+      if (frame && !frame.getAttribute("src")) {
+        frame.setAttribute("src", frame.getAttribute("data-src"));
+      }
+    });
+
   });
 
 })(jQuery);
