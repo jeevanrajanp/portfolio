@@ -9,13 +9,13 @@
   $(document).ready(function () {
     
     /* ----------------------------------------------------------------------
-       1. COLOR MODE TOGGLE (OPTION A: LIGHT DEFAULT WITH LOCALSTORAGE MEMORY)
+       1. COLOR MODE TOGGLE (SIGNATURE CARBON DEFAULT WITH LOCALSTORAGE)
        ---------------------------------------------------------------------- */
     const savedTheme = localStorage.getItem("theme");
-    if (savedTheme === "dark") {
-      $("body").addClass("dark-mode");
-    } else {
+    if (savedTheme === "light") {
       $("body").removeClass("dark-mode");
+    } else {
+      $("body").addClass("dark-mode");
     }
 
     $(".color-mode").on("click", function () {
