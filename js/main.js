@@ -9,13 +9,13 @@
   $(document).ready(function () {
     
     /* ----------------------------------------------------------------------
-       1. COLOR MODE TOGGLE (WITH LOCALSTORAGE MEMORY)
+       1. COLOR MODE TOGGLE (OPTION A: LIGHT DEFAULT WITH LOCALSTORAGE MEMORY)
        ---------------------------------------------------------------------- */
     const savedTheme = localStorage.getItem("theme");
-    if (savedTheme === "light") {
-      $("body").removeClass("dark-mode");
-    } else {
+    if (savedTheme === "dark") {
       $("body").addClass("dark-mode");
+    } else {
+      $("body").removeClass("dark-mode");
     }
 
     $(".color-mode").on("click", function () {
@@ -528,6 +528,143 @@
         frame.setAttribute("src", frame.getAttribute("data-src"));
       }
     });
+
+    /* ----------------------------------------------------------------------
+       12. EXPERIENCE SCOPE EXPAND/COLLAPSE TOGGLE
+       ---------------------------------------------------------------------- */
+    $(".exp-scope-toggle").on("click", function () {
+      const targetSel = $(this).attr("data-target");
+      const $target = $(targetSel);
+      if (!$target.length) return;
+
+      const isCollapsed = $target.hasClass("is-collapsed");
+      $target.toggleClass("is-collapsed", !isCollapsed);
+      $(this).attr("aria-expanded", isCollapsed ? "true" : "false");
+      $(this).find("span").text(isCollapsed ? "Show Less" : "View Full Scope (+4)");
+      $(this).find("i").toggleClass("uil-angle-down", !isCollapsed).toggleClass("uil-angle-up", isCollapsed);
+    });
+
+    /* ----------------------------------------------------------------------
+       13. CAPABILITY MATRIX FILTER TABS
+       ---------------------------------------------------------------------- */
+    $(".cap-filter-btn[data-filter]").on("click", function () {
+      const filter = $(this).attr("data-filter");
+      $(".cap-filter-btn").removeClass("active");
+      $(this).addClass("active");
+
+      $("#capabilities-grid .matrix-col").each(function () {
+        const cats = ($(this).attr("data-cat") || "").split(/\s+/);
+        if (filter === "all" || cats.indexOf(filter) !== -1) {
+          $(this).removeClass("is-hidden");
+        } else {
+          $(this).addClass("is-hidden");
+        }
+      });
+    });
+
+    /* ----------------------------------------------------------------------
+       14. CASE STUDY WORKFLOW DRAWER MODAL
+       ---------------------------------------------------------------------- */
+    const caseStudyData = {
+      vba: {
+        tag: "AUTOMATION · VBA & MACROS",
+        title: "VBA Macro Automation for Engineering Data",
+        summary: "Built practical Excel VBA automation macros to streamline repetitive BOM and engineering data checks.",
+        problem: "Manual formatting, cross-checking, and repetitive copy-paste updates across engineering sheets consumed significant analyst effort and risked human typos.",
+        action: "Designed and implemented structured VBA-based Excel macros and validation helpers to standardize inputs and automate repetitive data processing.",
+        outcome: "Reduced manual effort, improved engineering data accuracy, and increased daily process efficiency across engineering workflows."
+      },
+      validation: {
+        tag: "ENOVIA · 2D DRAWING & EBOM VALIDATION",
+        title: "2D Drawing & Multi-Level EBOM Validation",
+        summary: "Independent engineering validation ensuring drawing-to-BOM parity and clean part master records prior to release.",
+        problem: "Discrepancies between 2D drawings, part master attributes, and multi-level EBOM structures can delay engineering releases or cause downstream manufacturing rework.",
+        action: "Executed thorough 2D drawing verification, part master reviews, lifecycle/effectivity checks, and cross-functional discrepancy resolution with Design, Manufacturing, and Quality teams.",
+        outcome: "Maintained 100% quality compliance while meeting SLA/TAT commitments across 100+ processed engineering requests."
+      },
+      transitions: {
+        tag: "FLEX GBS INDIA · MILPITAS & MANAUS",
+        title: "Customer Process Transitions & Standardization",
+        summary: "Supported two major global customer transitions as Process Trainer and ECM specialist.",
+        problem: "Transitioning engineering change ownership across global sites (Milpitas and Manaus) required consistent documentation, clear handoffs, and uniform compliance.",
+        action: "Served as Process Trainer during transitions and contributed to SOP, SOW, FMEA, Control Plan, Kaizen, Gemba, and Time Study standardization initiatives.",
+        outcome: "Delivered smooth ownership transfers for 2 major customer transitions while maintaining consistent engineering data practices."
+      }
+    };
+
+    $(".case-inspect-btn[data-case]").on("click", function () {
+      const key = $(this).attr("data-case");
+      const item = caseStudyData[key];
+      if (!item) return;
+
+      $("#case-modal-tag").text(item.tag);
+      $("#caseModalTitle").text(item.title);
+      $("#case-modal-summary").text(item.summary);
+      $("#case-modal-problem").text(item.problem);
+      $("#case-modal-action").text(item.action);
+      $("#case-modal-outcome").text(item.outcome);
+      $("#caseStudyModal").modal("show");
+    });
+
+    /* ----------------------------------------------------------------------
+       15. QUICK JUMP COMMAND PALETTE (CTRL+K / BUTTON)
+       ---------------------------------------------------------------------- */
+    (function initCommandPalette() {
+      const $backdrop = $("#cmdPalette");
+      const $input = $("#cmd-search-input");
+      if (!$backdrop.length) return;
+
+      function openCmd() {
+        $backdrop.addClass("open");
+        $input.val("").trigger("input");
+        setTimeout(function () { $input.trigger("focus"); }, 40);
+      }
+
+      function closeCmd() {
+        $backdrop.removeClass("open");
+      }
+
+      $("#nav-cmd-trigger").on("click", openCmd);
+
+      $(document).on("keydown", function (e) {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+          e.preventDefault();
+          $backdrop.hasClass("open") ? closeCmd() : openCmd();
+        } else if (e.key === "Escape" && $backdrop.hasClass("open")) {
+          closeCmd();
+        }
+      });
+
+      $backdrop.on("click", function (e) {
+        if (e.target === this) closeCmd();
+      });
+
+      $input.on("input", function () {
+        const q = ($(this).val() || "").toLowerCase().trim();
+        $("#cmd-results .cmd-item").each(function () {
+          const text = $(this).text().toLowerCase();
+          $(this).toggle(!q || text.indexOf(q) !== -1);
+        });
+      });
+
+      $("#cmd-results .cmd-item").on("click", function () {
+        const cmd = $(this).attr("data-cmd");
+        closeCmd();
+        if (cmd === "scroll") {
+          const target = $(this).attr("data-target");
+          if (target && $(target).length) {
+            $("html, body").stop().animate({ scrollTop: Math.max(0, $(target).offset().top - 70) }, 650);
+          }
+        } else if (cmd === "resume") {
+          $("#resumePreviewModal").modal("show");
+        } else if (cmd === "theme") {
+          $(".color-mode").first().trigger("click");
+        } else if (cmd === "copy") {
+          const val = $(this).attr("data-copy");
+          $('.copy-btn[data-copy="' + val + '"]').first().trigger("click");
+        }
+      });
+    })();
 
   });
 

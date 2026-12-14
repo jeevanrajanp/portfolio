@@ -38,12 +38,12 @@
     <link rel="stylesheet" href="css/unicons.css">
     <link rel="stylesheet" href="css/style.css">
 
-    <!-- NO-FLASH THEME INITIALIZER -->
+    <!-- NO-FLASH THEME INITIALIZER (OPTION A: LIGHT ENTERPRISE DEFAULT) -->
     <script>
       (function () {
         try {
-          if (localStorage.getItem("theme") === "light") {
-            document.documentElement.classList.add("light-theme-init");
+          if (localStorage.getItem("theme") === "dark") {
+            document.documentElement.classList.add("dark-theme-init");
           }
         } catch (e) {}
       })();
@@ -84,10 +84,10 @@
     }
     </script>
   </head>
-  <body class="dark-mode">
+  <body>
     <script>
-      if (document.documentElement.classList.contains("light-theme-init")) {
-        document.body.classList.remove("dark-mode");
+      if (document.documentElement.classList.contains("dark-theme-init")) {
+        document.body.classList.add("dark-mode");
       }
     </script>
 
@@ -126,22 +126,13 @@
                 <a href="#experience" class="nav-link">Experience</a>
               </li>
               <li class="nav-item">
+                <a href="#lifecycle" class="nav-link">PLM Sandbox</a>
+              </li>
+              <li class="nav-item">
                 <a href="#skills" class="nav-link">Capabilities</a>
               </li>
               <li class="nav-item">
-                <a href="#lifecycle" class="nav-link">Lifecycle</a>
-              </li>
-              <li class="nav-item">
-                <a href="#improvements" class="nav-link">Improvements</a>
-              </li>
-              <li class="nav-item">
-                <a href="#achievements" class="nav-link">Achievements</a>
-              </li>
-              <li class="nav-item">
-                <a href="#tools" class="nav-link">Tools</a>
-              </li>
-              <li class="nav-item">
-                <a href="#education" class="nav-link">Education</a>
+                <a href="#achievements" class="nav-link">Impact</a>
               </li>
               <li class="nav-item">
                 <a href="#contact" class="nav-link">Contact</a>
@@ -149,7 +140,10 @@
             </ul>
 
             <div class="nav-actions d-flex align-items-center ml-lg-3 mt-3 mt-lg-0">
-              <div class="color-mode mr-3" role="button" aria-label="Toggle light or dark mode">
+              <button type="button" class="nav-cmd-btn mr-2" id="nav-cmd-trigger" aria-label="Open quick jump command palette">
+                <i class="uil uil-search"></i> <span class="d-none d-xl-inline">Jump</span> <span class="cmd-kbd d-none d-xl-inline">Ctrl+K</span>
+              </button>
+              <div class="color-mode mr-2" role="button" aria-label="Toggle light or dark mode">
                 <i class="color-mode-icon"></i> Theme
               </div>
               <button type="button" class="custom-btn custom-btn-primary btn-sm nav-resume-btn" data-toggle="modal" data-target="#resumePreviewModal" aria-label="Preview and download resume">
@@ -180,8 +174,8 @@
                  aria-label="Jeevan Raja presentation animation">
           </video>
 
-          <a href="#about" class="hero-scroll-indicator" id="hero-scroll-indicator" aria-label="Scroll to professional profile">
-            <span class="scroll-text">Scroll</span>
+          <a href="#about" class="hero-scroll-indicator" id="hero-scroll-indicator" aria-label="Scroll to Jeevan Raja PLM Engineer profile">
+            <span class="scroll-text">Jeevan Raja · PLM Engineer · Scroll</span>
             <i class="uil uil-arrow-down scroll-arrow"></i>
           </a>
         </div>
@@ -207,20 +201,34 @@
 
                 <div class="editorial-body">
                   <p>
-                    I am a PLM, Product Data Management, and Engineering Change Management professional with 3.5+ years of experience supporting manufacturing and engineering environments.
+                    PLM, Product Data Management (PDM), and Engineering Change Management professional with <strong>3.5+ years</strong> of experience supporting manufacturing and automotive engineering environments.
                   </p>
                   <p>
-                    My expertise includes Product Lifecycle Management (PLM), Engineering Bill of Materials (EBOM), Product Data Management (PDM), Engineering Change Management, Configuration Management, and engineering release processes.
+                    Hands-on expertise across <strong>ENOVIA</strong>, <strong>Oracle Agile PLM</strong>, and <strong>BAAN IV &amp; V ERP</strong>—specializing in Engineering Bill of Materials (EBOM), configuration control, 2D drawing validation, and controlled engineering release workflows.
                   </p>
                   <p>
-                    I have hands-on experience with platforms such as ENOVIA, Oracle Agile PLM, and BAAN ERP, working closely with Engineering, Manufacturing, Quality, Materials, and cross-functional teams.
+                    Focused on maintaining clean product structures, standardizing SOP/FMEA processes, and building VBA automation tools that eliminate repetitive manual work across Engineering, Manufacturing, Quality, and Materials teams.
                   </p>
-                  <p>
-                    I focus on maintaining accurate product data, improving BOM quality, streamlining engineering processes, and supporting efficient product lifecycle management through process standardization and continuous improvement.
-                  </p>
-                  <p>
-                    I am particularly interested in process optimization, engineering data quality, automation, and practical solutions that improve operational efficiency.
-                  </p>
+                </div>
+
+                <!-- Executive KPI Strip (5-Second Recruiter Scan) -->
+                <div class="exec-kpi-strip" aria-label="Key Career Metrics">
+                  <div class="exec-kpi-item">
+                    <div class="exec-kpi-num">3.5+ Yrs</div>
+                    <div class="exec-kpi-label">PLM / PDM Experience</div>
+                  </div>
+                  <div class="exec-kpi-item">
+                    <div class="exec-kpi-num">100+</div>
+                    <div class="exec-kpi-label">Engineering Requests</div>
+                  </div>
+                  <div class="exec-kpi-item">
+                    <div class="exec-kpi-num">100%</div>
+                    <div class="exec-kpi-label">Quality Compliance</div>
+                  </div>
+                  <div class="exec-kpi-item">
+                    <div class="exec-kpi-num">91%</div>
+                    <div class="exec-kpi-label">Diploma EEE Score</div>
+                  </div>
                 </div>
 
                 <div class="about-action-btns d-flex flex-wrap gap-3 mt-4">
@@ -327,11 +335,16 @@
                     <li>Manage PLM activities using ENOVIA for engineering data, product structures, and Engineering BOMs throughout the product lifecycle.</li>
                     <li>Create, validate, and maintain BOMs, part structures, engineering attributes, and configuration data.</li>
                     <li>Perform product data validation, drawing verification, and part master reviews to support engineering releases.</li>
+                  </ul>
+                  <ul class="experience-responsibilities exp-extra-items is-collapsed" id="exp-extra-1">
                     <li>Support Engineering Change Management through revision validation, release documentation, configuration updates, and BOM modifications.</li>
                     <li>Maintain lifecycle states, effectivity information, and configuration control for engineering parts, assemblies, and technical documentation.</li>
                     <li>Collaborate with Design, Manufacturing, Quality, and Engineering teams to resolve BOM discrepancies and maintain data integrity.</li>
                     <li>Develop engineering dashboards and KPIs while contributing to continuous improvement initiatives.</li>
                   </ul>
+                  <button type="button" class="exp-scope-toggle" data-target="#exp-extra-1" aria-expanded="false">
+                    <i class="uil uil-angle-down"></i> <span>View Full Scope (+4)</span>
+                  </button>
 
                   <div class="tech-tags-wrapper">
                     <span class="badge-tag">ENOVIA</span>
@@ -368,14 +381,18 @@
 
                   <ul class="experience-responsibilities">
                     <li>Managed PDM activities including BOM creation, part number creation, product configuration updates, and part master management.</li>
-                    <li>Executed engineering change processes including ECO, ECR, MCO, DCO, DECO, DEV, and EWI.</li>
-                    <li>Analysed engineering change requests and supported change impact assessments.</li>
+                    <li>Executed engineering change processes including ECO, ECR, MCO, DCO, DECO, DEV, and EWI, supporting change impact assessments.</li>
+                    <li>Utilized PLM and ERP systems including Oracle Agile PLM and BAAN IV &amp; V for change management, approval tracking, and release management.</li>
+                  </ul>
+                  <ul class="experience-responsibilities exp-extra-items is-collapsed" id="exp-extra-2">
                     <li>Created and maintained NPI data, product setups, multi-level BOM structures, and configuration records.</li>
                     <li>Collaborated with Engineering, Manufacturing, Materials, and Quality teams to implement product changes accurately.</li>
-                    <li>Utilized PLM and ERP systems including BAAN IV & V for change management, approval tracking, release management, and product data maintenance.</li>
-                    <li>Served as a Process Trainer during project transitions.</li>
+                    <li>Served as a Process Trainer during project transitions across Milpitas and Manaus customer accounts.</li>
                     <li>Contributed to SOP, FMEA, Kaizen, and process-standardization initiatives.</li>
                   </ul>
+                  <button type="button" class="exp-scope-toggle" data-target="#exp-extra-2" aria-expanded="false">
+                    <i class="uil uil-angle-down"></i> <span>View Full Scope (+4)</span>
+                  </button>
 
                   <div class="tech-tags-wrapper">
                     <span class="badge-tag">PDM</span>
@@ -404,14 +421,30 @@
       <section class="section-padding" id="skills" aria-label="Engineering Capability Matrix">
         <div class="container">
           <div class="section-header text-center reveal">
-            <span class="section-subtitle">Core Proficiencies</span>
-            <h2 class="section-title">Engineering Capability Matrix</h2>
-            <p>Categorized technical capabilities, engineering platforms, change protocols, and operational workflows.</p>
+            <span class="section-subtitle">Unified Technical Stack</span>
+            <h2 class="section-title">Capabilities &amp; Enterprise Platforms</h2>
+            <p>Categorized PLM/ERP systems, BOM workflows, change protocols, and automation capabilities.</p>
           </div>
 
-          <div class="row">
+          <!-- Interactive Filter Tabs + Proficiency Legend -->
+          <div class="cap-controls-row reveal">
+            <div class="cap-filter-bar" role="group" aria-label="Filter capabilities by domain">
+              <button type="button" class="cap-filter-btn active" data-filter="all">All (7)</button>
+              <button type="button" class="cap-filter-btn" data-filter="plm">PLM &amp; ERP</button>
+              <button type="button" class="cap-filter-btn" data-filter="bom">BOM &amp; Data</button>
+              <button type="button" class="cap-filter-btn" data-filter="ecm">Change Control</button>
+              <button type="button" class="cap-filter-btn" data-filter="auto">Quality &amp; Automation</button>
+            </div>
+            <div class="proficiency-legend" aria-label="Proficiency tiers">
+              <span class="legend-item"><span class="tier-dot tier-core"></span> Core Daily</span>
+              <span class="legend-item"><span class="tier-dot tier-prod"></span> Production</span>
+              <span class="legend-item"><span class="tier-dot tier-base"></span> Foundational</span>
+            </div>
+          </div>
+
+          <div class="row" id="capabilities-grid">
             <!-- CATEGORY 01: PLM & ERP -->
-            <div class="col-lg-4 col-md-6 col-12 mb-4 reveal">
+            <div class="col-lg-4 col-md-6 col-12 mb-4 reveal matrix-col" data-cat="plm">
               <div class="matrix-card">
                 <div class="matrix-card-header">
                   <div class="matrix-header-icon"><i class="uil uil-sitemap"></i></div>
@@ -421,17 +454,17 @@
                   </div>
                 </div>
                 <div class="matrix-tags">
-                  <span class="matrix-pill">ENOVIA</span>
-                  <span class="matrix-pill">Oracle Agile PLM</span>
-                  <span class="matrix-pill">Teamcenter — Basic</span>
-                  <span class="matrix-pill">BAAN IV & V</span>
-                  <span class="matrix-pill">SAP — Basic</span>
+                  <span class="matrix-pill pill-tier"><span class="tier-dot tier-core"></span> ENOVIA</span>
+                  <span class="matrix-pill pill-tier"><span class="tier-dot tier-core"></span> Oracle Agile PLM</span>
+                  <span class="matrix-pill pill-tier"><span class="tier-dot tier-prod"></span> BAAN IV &amp; V</span>
+                  <span class="matrix-pill pill-tier"><span class="tier-dot tier-base"></span> Teamcenter — Basic</span>
+                  <span class="matrix-pill pill-tier"><span class="tier-dot tier-base"></span> SAP — Basic</span>
                 </div>
               </div>
             </div>
 
             <!-- CATEGORY 02: BOM & Product Data Management -->
-            <div class="col-lg-4 col-md-6 col-12 mb-4 reveal">
+            <div class="col-lg-4 col-md-6 col-12 mb-4 reveal matrix-col" data-cat="bom">
               <div class="matrix-card">
                 <div class="matrix-card-header">
                   <div class="matrix-header-icon"><i class="uil uil-layers-alt"></i></div>
@@ -441,18 +474,17 @@
                   </div>
                 </div>
                 <div class="matrix-tags">
-                  <span class="matrix-pill">Engineering BOM (EBOM)</span>
-                  <span class="matrix-pill">BOM Management</span>
-                  <span class="matrix-pill">Product Data Management (PDM)</span>
-                  <span class="matrix-pill">NPDM</span>
-                  <span class="matrix-pill">Product Structure Management</span>
-                  <span class="matrix-pill">Configuration Control</span>
+                  <span class="matrix-pill pill-tier"><span class="tier-dot tier-core"></span> Engineering BOM (EBOM)</span>
+                  <span class="matrix-pill pill-tier"><span class="tier-dot tier-core"></span> BOM Management</span>
+                  <span class="matrix-pill pill-tier"><span class="tier-dot tier-core"></span> PDM / NPDM</span>
+                  <span class="matrix-pill pill-tier"><span class="tier-dot tier-prod"></span> Product Structure Management</span>
+                  <span class="matrix-pill pill-tier"><span class="tier-dot tier-prod"></span> Configuration Control</span>
                 </div>
               </div>
             </div>
 
             <!-- CATEGORY 03: Engineering Change Management -->
-            <div class="col-lg-4 col-md-6 col-12 mb-4 reveal">
+            <div class="col-lg-4 col-md-6 col-12 mb-4 reveal matrix-col" data-cat="ecm">
               <div class="matrix-card">
                 <div class="matrix-card-header">
                   <div class="matrix-header-icon"><i class="uil uil-sync"></i></div>
@@ -462,21 +494,19 @@
                   </div>
                 </div>
                 <div class="matrix-tags">
-                  <span class="matrix-pill">ECO</span>
-                  <span class="matrix-pill">ECR</span>
-                  <span class="matrix-pill">MCO</span>
-                  <span class="matrix-pill">DCO</span>
-                  <span class="matrix-pill">DECO</span>
-                  <span class="matrix-pill">DEV</span>
-                  <span class="matrix-pill">EWI</span>
-                  <span class="matrix-pill">Change Request Analysis</span>
-                  <span class="matrix-pill">Revision Control</span>
+                  <span class="matrix-pill pill-tier"><span class="tier-dot tier-core"></span> ECO</span>
+                  <span class="matrix-pill pill-tier"><span class="tier-dot tier-core"></span> ECR</span>
+                  <span class="matrix-pill pill-tier"><span class="tier-dot tier-core"></span> MCO</span>
+                  <span class="matrix-pill pill-tier"><span class="tier-dot tier-prod"></span> DCO / DECO</span>
+                  <span class="matrix-pill pill-tier"><span class="tier-dot tier-prod"></span> DEV / EWI</span>
+                  <span class="matrix-pill pill-tier"><span class="tier-dot tier-core"></span> Change Request Analysis</span>
+                  <span class="matrix-pill pill-tier"><span class="tier-dot tier-core"></span> Revision Control</span>
                 </div>
               </div>
             </div>
 
             <!-- CATEGORY 04: Engineering Processes -->
-            <div class="col-lg-4 col-md-6 col-12 mb-4 reveal">
+            <div class="col-lg-4 col-md-6 col-12 mb-4 reveal matrix-col" data-cat="bom ecm">
               <div class="matrix-card">
                 <div class="matrix-card-header">
                   <div class="matrix-header-icon"><i class="uil uil-cog"></i></div>
@@ -496,7 +526,7 @@
             </div>
 
             <!-- CATEGORY 05: Process & Quality -->
-            <div class="col-lg-4 col-md-6 col-12 mb-4 reveal">
+            <div class="col-lg-4 col-md-6 col-12 mb-4 reveal matrix-col" data-cat="auto">
               <div class="matrix-card">
                 <div class="matrix-card-header">
                   <div class="matrix-header-icon"><i class="uil uil-check-circle"></i></div>
@@ -506,21 +536,19 @@
                   </div>
                 </div>
                 <div class="matrix-tags">
-                  <span class="matrix-pill">SOP</span>
-                  <span class="matrix-pill">SOW</span>
+                  <span class="matrix-pill">SOP / SOW</span>
                   <span class="matrix-pill">FMEA</span>
                   <span class="matrix-pill">Kaizen</span>
                   <span class="matrix-pill">Control Plan</span>
                   <span class="matrix-pill">Process Standardization</span>
-                  <span class="matrix-pill">Gemba Studies</span>
-                  <span class="matrix-pill">Time Studies</span>
+                  <span class="matrix-pill">Gemba &amp; Time Studies</span>
                   <span class="matrix-pill">Skill Matrices</span>
                 </div>
               </div>
             </div>
 
             <!-- CATEGORY 06: Reporting & Automation -->
-            <div class="col-lg-4 col-md-6 col-12 mb-4 reveal">
+            <div class="col-lg-4 col-md-6 col-12 mb-4 reveal matrix-col" data-cat="auto">
               <div class="matrix-card">
                 <div class="matrix-card-header">
                   <div class="matrix-header-icon"><i class="uil uil-chart-line"></i></div>
@@ -530,19 +558,16 @@
                   </div>
                 </div>
                 <div class="matrix-tags">
-                  <span class="matrix-pill">MS Excel</span>
-                  <span class="matrix-pill">MS PowerPoint</span>
-                  <span class="matrix-pill">Dashboards</span>
-                  <span class="matrix-pill">KPI Reporting</span>
-                  <span class="matrix-pill">Technical Documentation</span>
-                  <span class="matrix-pill">VBA Automation</span>
-                  <span class="matrix-pill">Macros</span>
+                  <span class="matrix-pill pill-tier"><span class="tier-dot tier-core"></span> MS Excel &amp; PowerPoint</span>
+                  <span class="matrix-pill pill-tier"><span class="tier-dot tier-core"></span> VBA Automation &amp; Macros</span>
+                  <span class="matrix-pill pill-tier"><span class="tier-dot tier-prod"></span> Dashboards &amp; KPI Reporting</span>
+                  <span class="matrix-pill pill-tier"><span class="tier-dot tier-prod"></span> Technical Documentation</span>
                 </div>
               </div>
             </div>
 
             <!-- CATEGORY 07: Programming (Secondary) -->
-            <div class="col-12 reveal">
+            <div class="col-12 reveal matrix-col" data-cat="auto">
               <div class="matrix-card matrix-card-secondary">
                 <div class="d-flex flex-wrap align-items-center justify-content-between">
                   <div class="d-flex align-items-center gap-3">
@@ -738,90 +763,60 @@
 
 
       <!-- ==========================================================================
-           6. SECTION 6 — PROCESS IMPROVEMENTS
+           6. SECTION 6 — WORK PROOF CASE STUDIES & VERIFIED RECOGNITION
            ========================================================================== -->
-      <section class="section-padding" id="improvements" aria-label="Process Improvements">
+      <section class="section-padding bg-alt" id="achievements" aria-label="Work Proof and Achievements">
         <div class="container">
           <div class="section-header text-center reveal">
-            <span class="section-subtitle">Operational Excellence</span>
-            <h2 class="section-title">Process Improvements</h2>
-            <p>I focus on improving engineering operations through standardization, data accuracy, automation, and continuous improvement practices.</p>
+            <span class="section-subtitle">Proof of Work &amp; Verified Impact</span>
+            <h2 class="section-title">Case Studies &amp; Recognition</h2>
+            <p>Verified engineering initiatives, automation workflows, and quality compliance delivered across global accounts.</p>
           </div>
 
-          <div class="row">
-            <!-- Card 1 -->
+          <!-- 3 Clickable Case Study Proof Cards -->
+          <div class="row mb-4">
             <div class="col-lg-4 col-md-6 col-12 mb-4 reveal">
-              <div class="improvement-card">
-                <div class="improvement-icon"><i class="uil uil-clipboard-notes"></i></div>
-                <h3>Process Standardization</h3>
-                <div class="improvement-tags">SOP · SOW · Control Plans · FMEA · Process Standardization</div>
-                <p>Applied structured process documentation and quality practices to improve process consistency and operational compliance.</p>
-              </div>
-            </div>
-
-            <!-- Card 2 -->
-            <div class="col-lg-4 col-md-6 col-12 mb-4 reveal">
-              <div class="improvement-card">
-                <div class="improvement-icon"><i class="uil uil-arrows-merge"></i></div>
-                <h3>Continuous Improvement</h3>
-                <div class="improvement-tags">Kaizen · SGAs · Gemba · Time Studies</div>
-                <p>Identified improvement opportunities and supported practical initiatives focused on productivity, accuracy, and workflow efficiency.</p>
-              </div>
-            </div>
-
-            <!-- Card 3 -->
-            <div class="col-lg-4 col-md-6 col-12 mb-4 reveal">
-              <div class="improvement-card">
-                <div class="improvement-icon"><i class="uil uil-tachometer-fast"></i></div>
-                <h3>Workflow Optimization</h3>
-                <div class="improvement-tags">Cycle Efficiency · Operational Execution</div>
-                <p>Identified process inefficiencies and supported improvements to streamline engineering workflows and operational execution.</p>
-              </div>
-            </div>
-
-            <!-- Card 4 -->
-            <div class="col-lg-4 col-md-6 col-12 mb-4 reveal">
-              <div class="improvement-card">
-                <div class="improvement-icon"><i class="uil uil-users-alt"></i></div>
-                <h3>Cross-Functional Improvement</h3>
-                <div class="improvement-tags">Engineering · Manufacturing · Quality · Materials</div>
-                <p>Worked with Engineering, Manufacturing, Materials, and Quality teams to implement process improvements and maintain consistent engineering data practices.</p>
-              </div>
-            </div>
-
-            <!-- Card 5: Automation (Featured) -->
-            <div class="col-lg-8 col-12 mb-4 reveal">
-              <div class="improvement-card featured-automation-card">
-                <div class="d-flex align-items-center gap-3 mb-2">
-                  <div class="improvement-icon text-accent"><i class="uil uil-processor"></i></div>
-                  <div>
-                    <span class="featured-badge">Featured Optimization</span>
-                    <h3 class="mb-0">VBA Automation</h3>
-                  </div>
+              <div class="case-study-card featured">
+                <div>
+                  <span class="case-kicker">FEATURED OPTIMIZATION · AUTOMATION</span>
+                  <h3>VBA Macro Automation</h3>
+                  <p>Developed VBA-based Excel automation tools and macros to reduce repetitive manual data entry, eliminate copy errors, and accelerate BOM reporting.</p>
                 </div>
-                <div class="improvement-tags">Macros · Excel Automation · Manual Task Reduction · Data Accuracy</div>
-                <p class="mb-0">Developed VBA-based automation tools and macros to reduce repetitive manual work, improve data accuracy, and increase process efficiency.</p>
+                <button type="button" class="case-inspect-btn" data-case="vba">
+                  <i class="uil uil-search-plus"></i> Inspect Workflow
+                </button>
               </div>
             </div>
 
+            <div class="col-lg-4 col-md-6 col-12 mb-4 reveal">
+              <div class="case-study-card">
+                <div>
+                  <span class="case-kicker">ENOVIA · DATA INTEGRITY</span>
+                  <h3>2D Drawing &amp; EBOM Validation</h3>
+                  <p>Independently executed 2D drawing verification, part master audits, and multi-level EBOM discrepancy resolution prior to controlled engineering release.</p>
+                </div>
+                <button type="button" class="case-inspect-btn" data-case="validation">
+                  <i class="uil uil-search-plus"></i> Inspect Workflow
+                </button>
+              </div>
+            </div>
+
+            <div class="col-lg-4 col-md-12 col-12 mb-4 reveal">
+              <div class="case-study-card">
+                <div>
+                  <span class="case-kicker">PROCESS TRAINER · TRANSITIONS</span>
+                  <h3>Milpitas &amp; Manaus Transitions</h3>
+                  <p>Supported 2 major customer process transitions and ownership transfers, serving as Process Trainer with SOP, FMEA, Kaizen, and Control Plan standardization.</p>
+                </div>
+                <button type="button" class="case-inspect-btn" data-case="transitions">
+                  <i class="uil uil-search-plus"></i> Inspect Workflow
+                </button>
+              </div>
+            </div>
           </div>
-        </div>
-      </section>
 
-
-      <!-- ==========================================================================
-           7. SECTION 7 — ACHIEVEMENTS & RECOGNITION
-           ========================================================================== -->
-      <section class="section-padding bg-alt" id="achievements" aria-label="Achievements & Recognition">
-        <div class="container">
-          <div class="section-header text-center reveal">
-            <span class="section-subtitle">Verified Impact</span>
-            <h2 class="section-title">Achievements & Recognition</h2>
-            <p>Milestones, quality compliance, and project contributions recognized across customer accounts.</p>
-          </div>
-
+          <!-- 6 Verified Metric & Recognition Cards -->
           <div class="row">
-            <!-- Card 01 -->
             <div class="col-lg-4 col-md-6 col-12 mb-4 reveal">
               <div class="achievement-metric-card">
                 <div class="metric-value" data-count-target="100" data-count-suffix="+">100+</div>
@@ -830,7 +825,6 @@
               </div>
             </div>
 
-            <!-- Card 02 -->
             <div class="col-lg-4 col-md-6 col-12 mb-4 reveal">
               <div class="achievement-metric-card">
                 <div class="metric-value" data-count-target="2" data-count-suffix="">2</div>
@@ -839,7 +833,6 @@
               </div>
             </div>
 
-            <!-- Card 03 -->
             <div class="col-lg-4 col-md-6 col-12 mb-4 reveal">
               <div class="achievement-metric-card">
                 <div class="metric-value">BRAVO</div>
@@ -848,7 +841,6 @@
               </div>
             </div>
 
-            <!-- Card 04 -->
             <div class="col-lg-4 col-md-6 col-12 mb-4 reveal">
               <div class="achievement-metric-card">
                 <div class="metric-value">2D</div>
@@ -857,7 +849,6 @@
               </div>
             </div>
 
-            <!-- Card 05 -->
             <div class="col-lg-4 col-md-6 col-12 mb-4 reveal">
               <div class="achievement-metric-card">
                 <div class="metric-value">VBA</div>
@@ -866,7 +857,6 @@
               </div>
             </div>
 
-            <!-- Card 06 -->
             <div class="col-lg-4 col-md-6 col-12 mb-4 reveal">
               <div class="achievement-metric-card">
                 <div class="metric-value" data-count-target="100" data-count-suffix="%">100%</div>
@@ -874,93 +864,9 @@
                 <p>Maintained 100% quality compliance while consistently meeting SLA/TAT commitments.</p>
               </div>
             </div>
-
           </div>
         </div>
       </section>
-
-
-      <!-- ==========================================================================
-           8. SECTION 8 — TOOLS & TECHNOLOGIES
-           ========================================================================== -->
-      <section class="section-padding" id="tools" aria-label="Tools and Technologies">
-        <div class="container">
-          <div class="section-header text-center reveal">
-            <span class="section-subtitle">Technical Workstack</span>
-            <h2 class="section-title">Tools & Technologies</h2>
-            <p>Practical enterprise systems, data structures, and software utilized in daily engineering operations.</p>
-          </div>
-
-          <div class="row">
-            <!-- Group 1: PLM -->
-            <div class="col-lg-3 col-md-6 col-12 mb-4 reveal">
-              <div class="tool-group-card">
-                <div class="tool-group-header">
-                  <i class="uil uil-sitemap"></i>
-                  <h4>PLM</h4>
-                </div>
-                <ul class="tool-list">
-                  <li>ENOVIA</li>
-                  <li>Oracle Agile PLM</li>
-                  <li>Teamcenter — Basic</li>
-                </ul>
-              </div>
-            </div>
-
-            <!-- Group 2: ERP -->
-            <div class="col-lg-3 col-md-6 col-12 mb-4 reveal">
-              <div class="tool-group-card">
-                <div class="tool-group-header">
-                  <i class="uil uil-server"></i>
-                  <h4>ERP</h4>
-                </div>
-                <ul class="tool-list">
-                  <li>BAAN IV & V</li>
-                  <li>SAP — Basic</li>
-                </ul>
-              </div>
-            </div>
-
-            <!-- Group 3: Engineering Data -->
-            <div class="col-lg-3 col-md-6 col-12 mb-4 reveal">
-              <div class="tool-group-card">
-                <div class="tool-group-header">
-                  <i class="uil uil-database"></i>
-                  <h4>Engineering Data</h4>
-                </div>
-                <ul class="tool-list">
-                  <li>EBOM</li>
-                  <li>BOM</li>
-                  <li>PDM</li>
-                  <li>NPDM</li>
-                  <li>Part Master</li>
-                  <li>Configuration Control</li>
-                </ul>
-              </div>
-            </div>
-
-            <!-- Group 4: Automation & Reporting -->
-            <div class="col-lg-3 col-md-6 col-12 mb-4 reveal">
-              <div class="tool-group-card">
-                <div class="tool-group-header">
-                  <i class="uil uil-chart-pie"></i>
-                  <h4>Automation & Reporting</h4>
-                </div>
-                <ul class="tool-list">
-                  <li>Excel</li>
-                  <li>PowerPoint</li>
-                  <li>VBA</li>
-                  <li>Macros</li>
-                  <li>Dashboards</li>
-                  <li>KPI Reporting</li>
-                </ul>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
-
 
       <!-- ==========================================================================
            9. SECTION 9 — EDUCATION
@@ -1132,6 +1038,61 @@
           <div class="modal-body p-0">
             <iframe id="resume-preview-frame" data-src="resume/Jeevan_Raja_Resume.pdf#view=FitH" title="Jeevan Raja Resume PDF Preview" class="resume-preview-frame"></iframe>
           </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CASE STUDY WORKFLOW MODAL -->
+    <div class="modal fade" id="caseStudyModal" tabindex="-1" role="dialog" aria-labelledby="caseModalTitle" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+        <div class="modal-content resume-modal-content">
+          <div class="modal-header resume-modal-header">
+            <div>
+              <span class="inspector-tag" id="case-modal-tag">WORKFLOW CASE STUDY</span>
+              <h5 class="modal-title resume-modal-title" id="caseModalTitle">Case Study</h5>
+            </div>
+            <button type="button" class="close resume-modal-close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body p-4">
+            <p id="case-modal-summary" style="color: var(--text-muted); font-size: 0.95rem;"></p>
+            <div class="case-flow-grid">
+              <div class="case-flow-step">
+                <h6>01 · Engineering Challenge</h6>
+                <p id="case-modal-problem"></p>
+              </div>
+              <div class="case-flow-step">
+                <h6>02 · Action &amp; Execution</h6>
+                <p id="case-modal-action"></p>
+              </div>
+              <div class="case-flow-step">
+                <h6>03 · Verified Outcome</h6>
+                <p id="case-modal-outcome"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUICK JUMP COMMAND PALETTE (CTRL+K) -->
+    <div class="cmd-palette-backdrop" id="cmdPalette" role="dialog" aria-modal="true" aria-label="Quick Jump Command Palette">
+      <div class="cmd-palette-box">
+        <div class="cmd-search-wrap">
+          <i class="uil uil-search"></i>
+          <input type="text" class="cmd-search-input" id="cmd-search-input" placeholder="Jump to section, toggle theme, copy email, preview resume..." autocomplete="off">
+        </div>
+        <div class="cmd-results" id="cmd-results">
+          <button type="button" class="cmd-item" data-cmd="scroll" data-target="#about"><span>About &amp; Executive KPIs</span><span class="cmd-item-tag">SECTION 02</span></button>
+          <button type="button" class="cmd-item" data-cmd="scroll" data-target="#experience"><span>Professional Experience (Expleo / Flex)</span><span class="cmd-item-tag">SECTION 03</span></button>
+          <button type="button" class="cmd-item" data-cmd="scroll" data-target="#lifecycle"><span>Interactive PLM &amp; EBOM Sandbox</span><span class="cmd-item-tag">SECTION 04</span></button>
+          <button type="button" class="cmd-item" data-cmd="scroll" data-target="#skills"><span>Capabilities &amp; Enterprise Platforms</span><span class="cmd-item-tag">SECTION 05</span></button>
+          <button type="button" class="cmd-item" data-cmd="scroll" data-target="#achievements"><span>Case Studies &amp; Recognition</span><span class="cmd-item-tag">SECTION 06</span></button>
+          <button type="button" class="cmd-item" data-cmd="scroll" data-target="#education"><span>Education (B.E. &amp; Diploma 91%)</span><span class="cmd-item-tag">SECTION 07</span></button>
+          <button type="button" class="cmd-item" data-cmd="resume"><span>Preview &amp; Download Resume PDF</span><span class="cmd-item-tag">ACTION</span></button>
+          <button type="button" class="cmd-item" data-cmd="theme"><span>Toggle Light / Dark Theme</span><span class="cmd-item-tag">THEME</span></button>
+          <button type="button" class="cmd-item" data-cmd="copy" data-copy="srivicky1028@gmail.com"><span>Copy Email (srivicky1028@gmail.com)</span><span class="cmd-item-tag">CONTACT</span></button>
         </div>
       </div>
     </div>
