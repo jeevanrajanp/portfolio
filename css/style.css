@@ -6,96 +6,96 @@
    1. CSS VARIABLES & THEME TOKENS
    -------------------------------------------------------------------------- */
 :root {
-  --font-primary: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Syne", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-primary: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   /* ========================================================================
-     EDITORIAL PALETTE: WARM LIMESTONE & BURNISHED BRONZE (LIGHT)
+     APPLE / LINEAR / VERCEL BENTO PALETTE (LIGHT MODE DEFAULT)
      ======================================================================== */
-  --palette-primary: #B45309;          /* PRIMARY: Burnished Bronze */
-  --palette-primary-text: #92400E;     /* PRIMARY TEXT: High-Contrast Bronze */
-  --palette-dark-foundation: #0B0C0E;  /* DARK FOUNDATION: Matte Carbon */
-  --palette-surface: #FFFFFF;          /* SURFACE: Crisp Paper */
-  --palette-light-bg: #F5F4F0;         /* LIGHT BG: Architectural Limestone */
-  --palette-text: #121316;             /* TEXT: Deep Charcoal */
-  --palette-secondary-text: #52545C;   /* SECONDARY TEXT: Muted Graphite */
-  --palette-border: #E2E0D8;           /* BORDER: Warm Hairline */
-  --palette-success: #059669;          /* SUCCESS */
-  --palette-warning: #B45309;          /* WARNING / BRONZE */
-  --palette-error: #DC2626;            /* ERROR */
+  --palette-primary: #2563EB;          /* PRIMARY: Electric Blue */
+  --palette-primary-text: #2563EB;     /* PRIMARY TEXT: Crisp Electric Blue */
+  --palette-dark-foundation: #09090B;  /* DARK FOUNDATION: Vercel Zinc-950 */
+  --palette-surface: #FFFFFF;          /* SURFACE: Pure White */
+  --palette-light-bg: #FFFFFF;         /* LIGHT BG: Pure White */
+  --palette-text: #09090B;             /* TEXT: Deep Zinc-950 */
+  --palette-secondary-text: #52525B;   /* SECONDARY TEXT: Zinc-600 */
+  --palette-border: rgba(9, 9, 11, 0.08); /* BORDER: Subtle Micro-Border */
+  --palette-success: #10B981;          /* SUCCESS: Emerald */
+  --palette-warning: #4F46E5;          /* SECONDARY ACCENT: Linear Indigo */
+  --palette-error: #EF4444;            /* ERROR */
 
-  /* Light Theme Mappings */
-  --bg-main: var(--palette-light-bg);
-  --bg-alt: #ECEAE3;
-  --bg-card: var(--palette-surface);
-  --bg-card-hover: #FAF9F6;
-  --bg-nav: rgba(245, 244, 240, 0.9);
-  --grid-line: rgba(18, 19, 22, 0.035);
+  /* Light Theme Mappings (Default Root) */
+  --bg-main: #FFFFFF;
+  --bg-alt: #FAFAFA;
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #F8FAFC;
+  --bg-nav: rgba(255, 255, 255, 0.82);
+  --grid-line: rgba(37, 99, 235, 0.03);
 
   --text-main: var(--palette-text);
   --text-muted: var(--palette-secondary-text);
-  --text-light: #71737C;
+  --text-light: #71717A;
 
   --primary-color: var(--palette-primary);
   --primary-text: var(--palette-primary-text);
-  --primary-hover: #78350F;
-  --primary-light: rgba(180, 83, 9, 0.08);
-  --primary-border: rgba(180, 83, 9, 0.28);
+  --primary-hover: #1D4ED8;
+  --primary-light: rgba(37, 99, 235, 0.08);
+  --primary-border: rgba(37, 99, 235, 0.22);
   --text-on-primary: #FFFFFF;
 
-  --accent-color: #B45309;
-  --accent-gold: #B45309;
-  --accent-amber-bg: rgba(180, 83, 9, 0.08);
-  --accent-amber-border: rgba(180, 83, 9, 0.28);
+  --accent-color: #4F46E5;
+  --accent-gold: #4F46E5;
+  --accent-amber-bg: rgba(79, 70, 229, 0.08);
+  --accent-amber-border: rgba(79, 70, 229, 0.24);
 
   --border-color: var(--palette-border);
   --success-color: var(--palette-success);
   --warning-color: var(--palette-warning);
   --error-color: var(--palette-error);
 
-  --shadow-sm: 0 1px 2px rgba(18, 19, 22, 0.04);
-  --shadow-md: 0 6px 20px rgba(18, 19, 22, 0.06);
-  --shadow-lg: 0 16px 36px -4px rgba(18, 19, 22, 0.1);
-  --shadow-blue: 0 8px 24px -4px rgba(180, 83, 9, 0.22);
+  --shadow-sm: 0 1px 2px rgba(9, 9, 11, 0.04);
+  --shadow-md: 0 4px 16px -2px rgba(9, 9, 11, 0.06), 0 1px 3px rgba(9, 9, 11, 0.04);
+  --shadow-lg: 0 20px 40px -8px rgba(9, 9, 11, 0.1), 0 4px 12px rgba(9, 9, 11, 0.04);
+  --shadow-blue: 0 10px 28px -4px rgba(37, 99, 235, 0.25);
 }
 
 body.dark-mode {
   /* ========================================================================
-     SIGNATURE DARK LUXURY: MATTE CARBON & CHAMPAGNE GOLD (DEFAULT)
+     VERCEL / LINEAR DARK MODE (ZINC-950 & ELECTRIC BLUE)
      ======================================================================== */
-  --bg-main: #0B0C0E;                         /* Matte Carbon Obsidian */
-  --bg-alt: #111317;                          /* Brushed Titanium */
-  --bg-card: #161920;                         /* Machined Dark Metal */
-  --bg-card-hover: #1D212B;
-  --bg-nav: rgba(11, 12, 14, 0.88);
-  --grid-line: rgba(255, 255, 255, 0.03);
+  --bg-main: #09090B;                         /* Vercel Zinc-950 */
+  --bg-alt: #0D0D10;                          /* Subtle Elevated Canvas */
+  --bg-card: #111114;                         /* Bento Surface */
+  --bg-card-hover: #18181B;                   /* Zinc-900 Hover */
+  --bg-nav: rgba(9, 9, 11, 0.8);
+  --grid-line: rgba(59, 130, 246, 0.04);
 
-  --text-main: #F5F5F7;                       /* Crisp Pearl */
-  --text-muted: #9CA3AF;                      /* Precision Gray */
-  --text-light: #6B7280;
+  --text-main: #FAFAFA;                       /* Crisp Zinc-50 */
+  --text-muted: #A1A1AA;                      /* Zinc-400 */
+  --text-light: #71717A;                      /* Zinc-500 */
 
-  --primary-color: #E5A93C;                   /* Machined Champagne Gold */
-  --primary-text: #E5A93C;
-  --primary-hover: #F3C262;
-  --primary-light: rgba(229, 169, 60, 0.12);
-  --primary-border: rgba(229, 169, 60, 0.32);
-  --text-on-primary: #0B0C0E;
+  --primary-color: #3B82F6;                   /* Electric Blue */
+  --primary-text: #60A5FA;                    /* Accessible Bright Blue */
+  --primary-hover: #2563EB;
+  --primary-light: rgba(59, 130, 246, 0.12);
+  --primary-border: rgba(59, 130, 246, 0.3);
+  --text-on-primary: #FFFFFF;
 
-  --accent-color: #E5A93C;
-  --accent-gold: #E5A93C;
-  --accent-amber-bg: rgba(229, 169, 60, 0.12);
-  --accent-amber-border: rgba(229, 169, 60, 0.35);
+  --accent-color: #818CF8;
+  --accent-gold: #818CF8;                     /* Linear Indigo Accent */
+  --accent-amber-bg: rgba(129, 140, 248, 0.12);
+  --accent-amber-border: rgba(129, 140, 248, 0.3);
 
-  --border-color: rgba(255, 255, 255, 0.1);
+  --border-color: rgba(255, 255, 255, 0.08);
   --success-color: #34D399;
-  --warning-color: #E5A93C;
+  --warning-color: #818CF8;
   --error-color: #F87171;
 
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.5);
-  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.55);
-  --shadow-lg: 0 18px 40px -4px rgba(0, 0, 0, 0.7);
-  --shadow-blue: 0 8px 28px -4px rgba(229, 169, 60, 0.22);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 20px 44px -4px rgba(0, 0, 0, 0.7);
+  --shadow-blue: 0 10px 30px -4px rgba(59, 130, 246, 0.25);
 }
 
 /* --------------------------------------------------------------------------
@@ -568,10 +568,7 @@ body.dark-mode #hero-scroll-video {
 
 .bg-alt {
   background-color: var(--bg-alt);
-  background-image:
-    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 36px 36px;
+  background-image: radial-gradient(ellipse 80% 50% at 50% 0%, var(--primary-light), transparent 70%);
   border-top: 1px solid var(--border-color);
   border-bottom: 1px solid var(--border-color);
 }
@@ -2560,56 +2557,50 @@ footer {
 }
 
 /* --------------------------------------------------------------------------
-   18. EDITORIAL AUTOMOTIVE / SWISS SPEC-SHEET ARCHITECTURE (V3 PREMIUM)
+   18. APPLE / LINEAR / VERCEL BENTO SYSTEM (V4)
    -------------------------------------------------------------------------- */
 .editorial-top-bar {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 16px;
+  gap: 10px;
+  padding: 5px 14px;
+  border-radius: 9999px;
+  background: var(--primary-light);
+  border: 1px solid var(--primary-border);
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 1.5px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
   text-transform: uppercase;
   color: var(--primary-text);
 }
 
-.ed-line {
-  flex: 1;
-  height: 1px;
-  background: var(--border-color);
-}
-
+.ed-line,
 .ed-status {
-  color: var(--text-muted);
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  white-space: nowrap;
+  display: none;
 }
 
 .ed-display-title {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 4.2vw, 3.15rem);
-  font-weight: 800;
+  font-size: clamp(2.15rem, 4.2vw, 3.25rem);
+  font-weight: 700;
   line-height: 1.08;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.04em;
   color: var(--text-main);
 }
 
 .ed-lead-sub {
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
+  font-size: 1.05rem;
   font-weight: 600;
   color: var(--primary-text);
-  letter-spacing: 0.3px;
+  letter-spacing: -0.01em;
 }
 
 .ed-section-title {
   font-family: var(--font-display);
-  font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
   font-weight: 700;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.03em;
   line-height: 1.15;
   color: var(--text-main);
 }
@@ -2621,49 +2612,58 @@ footer {
   max-width: 620px;
 }
 
+/* Apple/Linear 4-Card Bento KPI Row */
 .ed-kpi-bar {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  border-top: 1px solid var(--border-color);
-  border-bottom: 1px solid var(--border-color);
+  gap: 12px;
+  border: 0;
   margin-top: 28px;
 }
 
 .ed-kpi-cell {
-  padding: 18px 14px 18px 16px;
-  border-right: 1px solid var(--border-color);
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 18px 16px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 .ed-kpi-cell:first-child {
-  padding-left: 0;
+  padding-left: 16px;
 }
 
-.ed-kpi-cell:last-child {
-  border-right: 0;
+.ed-kpi-cell:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary-border);
 }
 
 .ed-kpi-val {
   font-family: var(--font-display);
-  font-size: 1.75rem;
-  font-weight: 800;
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
   color: var(--primary-text);
   line-height: 1.1;
 }
 
 .ed-kpi-lbl {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.7px;
+  font-size: 0.76rem;
+  font-weight: 500;
   color: var(--text-muted);
-  margin-top: 4px;
+  margin-top: 5px;
+  text-transform: none;
+  letter-spacing: 0;
 }
 
+/* Bento Dossier Card */
 .spec-dossier {
   background: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-top: 2px solid var(--primary-text);
-  border-radius: 4px;
+  border-radius: 18px;
+  box-shadow: var(--shadow-md);
   overflow: hidden;
 }
 
@@ -2671,12 +2671,13 @@ footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 14px 20px;
+  padding: 16px 22px;
+  background: var(--bg-alt);
   border-bottom: 1px solid var(--border-color);
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 1.2px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
   color: var(--text-main);
 }
 
@@ -2692,7 +2693,7 @@ footer {
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  padding: 13px 20px;
+  padding: 14px 22px;
   border-bottom: 1px solid var(--border-color);
 }
 
@@ -2702,8 +2703,8 @@ footer {
 
 .sd-key {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 1px;
+  font-size: 0.72rem;
+  letter-spacing: 0.5px;
   color: var(--text-light);
 }
 
@@ -2720,18 +2721,29 @@ footer {
   font-size: 0.84rem;
 }
 
+/* Linear Experience Bento Cards */
 .sticky-section-index {
   position: sticky;
   top: 96px;
 }
 
 .ed-role-block {
-  border-top: 1px solid var(--border-color);
-  padding: 28px 0 34px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
+  padding: 28px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.ed-role-block:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary-border);
 }
 
 .ed-role-block:last-child {
-  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 0;
 }
 
 .ed-role-meta {
@@ -2741,10 +2753,10 @@ footer {
   flex-wrap: wrap;
   gap: 8px;
   font-family: var(--font-mono);
-  font-size: 0.76rem;
-  font-weight: 700;
+  font-size: 0.74rem;
+  font-weight: 600;
   color: var(--primary-text);
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 .ed-role-loc {
@@ -2754,47 +2766,62 @@ footer {
 
 .ed-role-title {
   font-family: var(--font-display);
-  font-size: 1.45rem;
+  font-size: 1.38rem;
   font-weight: 700;
+  letter-spacing: -0.025em;
   color: var(--text-main);
   margin-bottom: 4px;
 }
 
 .ed-role-org {
-  font-size: 0.96rem;
+  font-size: 0.95rem;
   font-weight: 600;
   color: var(--text-muted);
 }
 
+/* Vercel Bento Capabilities Grid (3-Column Modern Bento) */
 .spec-sheet-list {
-  border-top: 1px solid var(--border-color);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  border-top: 0;
 }
 
 .spec-sheet-row {
-  display: grid;
-  grid-template-columns: 280px 1fr;
-  gap: 20px;
-  align-items: start;
-  padding: 20px 0;
-  border-bottom: 1px solid var(--border-color);
-  transition: background-color 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 .spec-sheet-row:hover {
-  background: var(--primary-light);
+  background: var(--bg-card);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary-border);
+}
+
+.spec-sheet-row:last-child {
+  grid-column: 1 / -1;
 }
 
 .spec-row-left {
   display: flex;
-  align-items: baseline;
-  gap: 12px;
-  padding-left: 8px;
+  align-items: center;
+  gap: 10px;
+  padding-left: 0;
 }
 
 .spec-row-left h3 {
   font-family: var(--font-display);
   font-size: 1.05rem;
   font-weight: 700;
+  letter-spacing: -0.02em;
   color: var(--text-main);
   margin: 0;
 }
@@ -2805,18 +2832,20 @@ footer {
   gap: 8px;
 }
 
+/* Linear/Vercel Case Study Bento & KPI Strip */
 .case-spotlight-banner {
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-left: 3px solid var(--primary-text);
-  border-radius: 4px;
-  padding: 28px;
+  background: linear-gradient(135deg, var(--bg-card) 0%, var(--primary-light) 100%);
+  border: 1px solid var(--primary-border);
+  border-radius: 18px;
+  padding: 30px;
+  box-shadow: var(--shadow-md);
 }
 
 .case-spotlight-banner h3 {
   font-family: var(--font-display);
   font-size: 1.35rem;
   font-weight: 700;
+  letter-spacing: -0.02em;
   color: var(--text-main);
 }
 
@@ -2825,31 +2854,49 @@ footer {
   color: var(--text-muted);
 }
 
-.case-study-card {
-  border-radius: 4px;
-  border-top: 2px solid var(--primary-text);
+.case-study-card,
+.plm-inspector-panel,
+.ebom-simulator-panel,
+.contact-action-panel,
+.lifecycle-node,
+.change-types-strip {
+  border-radius: 16px !important;
+  border-top-width: 1px !important;
+  border-top-color: var(--border-color) !important;
+}
+
+.lifecycle-node.active {
+  border-color: var(--primary-text) !important;
+  box-shadow: var(--shadow-blue) !important;
 }
 
 .ed-recognition-strip {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  border-top: 1px solid var(--border-color);
-  border-bottom: 1px solid var(--border-color);
+  gap: 16px;
+  border: 0;
 }
 
 .ed-rec-cell {
-  padding: 24px 18px;
-  border-right: 1px solid var(--border-color);
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 24px 20px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
-.ed-rec-cell:last-child {
-  border-right: 0;
+.ed-rec-cell:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary-border);
 }
 
 .ed-rec-cell .metric-value {
   font-family: var(--font-display);
   font-size: 2rem;
   font-weight: 800;
+  letter-spacing: -0.03em;
   color: var(--primary-text);
   line-height: 1.1;
   margin-bottom: 6px;
@@ -2869,13 +2916,20 @@ footer {
   line-height: 1.45;
 }
 
+/* Education Bento Cards */
 .ed-edu-list {
-  border-top: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border-top: 0;
 }
 
 .ed-edu-item {
-  padding: 22px 0;
-  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: var(--shadow-sm);
 }
 
 .ed-edu-top {
@@ -2893,27 +2947,19 @@ footer {
   color: var(--primary-text);
   background: var(--primary-light);
   border: 1px solid var(--primary-border);
-  padding: 3px 10px;
-  border-radius: 4px;
+  padding: 4px 10px;
+  border-radius: 9999px;
 }
 
 @media (max-width: 991.98px) {
   .sticky-section-index {
     position: static;
   }
-  .spec-sheet-row {
-    grid-template-columns: 1fr;
-    gap: 12px;
+  .spec-sheet-list {
+    grid-template-columns: repeat(2, 1fr);
   }
   .ed-recognition-strip {
     grid-template-columns: repeat(2, 1fr);
-  }
-  .ed-rec-cell:nth-child(2n) {
-    border-right: 0;
-  }
-  .ed-rec-cell:nth-child(1),
-  .ed-rec-cell:nth-child(2) {
-    border-bottom: 1px solid var(--border-color);
   }
 }
 
@@ -2921,27 +2967,10 @@ footer {
   .ed-kpi-bar {
     grid-template-columns: repeat(2, 1fr);
   }
-  .ed-kpi-cell {
-    padding: 14px 10px;
-  }
-  .ed-kpi-cell:nth-child(2n) {
-    border-right: 0;
-  }
-  .ed-kpi-cell:nth-child(1),
-  .ed-kpi-cell:nth-child(2) {
-    border-bottom: 1px solid var(--border-color);
+  .spec-sheet-list {
+    grid-template-columns: 1fr;
   }
   .ed-recognition-strip {
     grid-template-columns: 1fr;
-  }
-  .ed-rec-cell {
-    border-right: 0;
-    border-bottom: 1px solid var(--border-color);
-  }
-  .ed-rec-cell:last-child {
-    border-bottom: 0;
-  }
-  .ed-status {
-    display: none;
   }
 }

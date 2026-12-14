@@ -28,22 +28,22 @@
     <!-- FAVICON -->
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚙️</text></svg>">
 
-    <!-- GOOGLE FONTS: Syne (Editorial Display), Plus Jakarta Sans (Body), JetBrains Mono (Specs) -->
+    <!-- GOOGLE FONTS: Inter (Apple/Linear UI) & JetBrains Mono (PLM Specs) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- CSS STYLESHEETS -->
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/unicons.css">
     <link rel="stylesheet" href="css/style.css">
 
-    <!-- NO-FLASH THEME INITIALIZER (SIGNATURE CARBON STUDIO DEFAULT) -->
+    <!-- NO-FLASH THEME INITIALIZER (APPLE / LINEAR LIGHT DEFAULT) -->
     <script>
       (function () {
         try {
-          if (localStorage.getItem("theme") === "light") {
-            document.documentElement.classList.add("light-theme-init");
+          if (localStorage.getItem("theme") === "dark") {
+            document.documentElement.classList.add("dark-theme-init");
           }
         } catch (e) {}
       })();
@@ -84,10 +84,10 @@
     }
     </script>
   </head>
-  <body class="dark-mode">
+  <body>
     <script>
-      if (document.documentElement.classList.contains("light-theme-init")) {
-        document.body.classList.remove("dark-mode");
+      if (document.documentElement.classList.contains("dark-theme-init")) {
+        document.body.classList.add("dark-mode");
       }
     </script>
 
